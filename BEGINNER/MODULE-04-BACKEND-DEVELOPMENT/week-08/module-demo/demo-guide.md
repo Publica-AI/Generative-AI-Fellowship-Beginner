@@ -21,9 +21,11 @@ A complete FastAPI backend for NaijaJobs that ties together every topic from Wee
 ## Prerequisites
 
 1. MySQL running — `naija_jobs` database created (or reuse `naija_backend`)
-2. Python environment with all packages installed: `fastapi uvicorn sqlalchemy pymysql passlib[bcrypt] python-dotenv python-jose[cryptography]`
+2. Python environment with all packages installed: `fastapi uvicorn sqlalchemy pymysql bcrypt python-dotenv pyjwt`
 3. VS Code with a fresh project folder: `naijajobs-backend/`
 4. `.env` file with DATABASE_URL and a generated SECRET_KEY ready
+
+> **Instructor note:** this version uses `bcrypt` directly instead of `passlib[bcrypt]`, and `PyJWT` instead of `python-jose[cryptography]` — the same fixes applied to Topics 5-7. `passlib` crashes on current `bcrypt` releases (verified — it fails on the very first password hashed), and `PyJWT` is the more actively maintained, currently-recommended choice for the JWT half. `declarative_base` also now imports from `sqlalchemy.orm` instead of the deprecated `sqlalchemy.ext.declarative` path. Function signatures are unchanged, so nothing else in this guide is affected.
 
 ---
 
@@ -98,8 +100,7 @@ DESCRIBE jobs;
 **Create `database.py`:**
 ```python
 from sqlalchemy import create_engine
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import declarative_base, sessionmaker
 import os
 from dotenv import load_dotenv
 
@@ -206,8 +207,8 @@ class JobUpdate(BaseModel):
 import os
 from datetime import datetime, timedelta, timezone
 from dotenv import load_dotenv
-from passlib.context import CryptContext
-from jose import JWTError, jwt
+import bcrypt
+import jwt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 
@@ -217,14 +218,14 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 ALGORITHM = os.getenv("ALGORITHM", "HS256")
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "30"))
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/login")
 
 def hash_password(plain: str) -> str:
-    return pwd_context.hash(plain)
+    hashed = bcrypt.hashpw(plain.encode(), bcrypt.gensalt())
+    return hashed.decode()
 
 def verify_password(plain: str, hashed: str) -> bool:
-    return pwd_context.verify(plain, hashed)
+    return bcrypt.checkpw(plain.encode(), hashed.encode())
 
 def create_access_token(data: dict) -> str:
     to_encode = data.copy()
@@ -242,7 +243,7 @@ def get_current_user(token: str = Depends(oauth2_scheme)):
         if payload.get("sub") is None:
             raise exc
         return payload
-    except JWTError:
+    except jwt.PyJWTError:
         raise exc
 
 def require_admin(current_user: dict = Depends(get_current_user)):
@@ -503,7 +504,8 @@ Summarise the full system that was just demonstrated:
 | Issue | What to say |
 |-------|-------------|
 | Jobs table not created | "`Base.metadata.create_all(bind=engine)` runs at startup. Check that both `User` and `Job` are imported in main.py before this line." |
-| POST /jobs returns 401 even with admin token | "Check the token — log in again as the admin user. Confirm the role field shows 'admin' in jwt.io." |
-| GET /jobs returns jobs that were marked inactive | "Confirm the filter is `Job.is_active == True` not `Job.is_active` (which is always truthy). SQLAlchemy Boolean filters need `== True`." |
+| POST /jobs returns 401 (no token at all) | "That's correct behaviour if you never authorized in /docs — 401 means the server saw no valid token. Click the padlock icon and authorize with a token from `/login` first." |
+| POST /jobs returns 403 (with a token) | "You're authenticated, but the token's role isn't 'admin'. Log in again as the admin user and confirm the role field shows 'admin' at jwt.io — if it still shows 'user', the MySQL UPDATE to promote them didn't commit." |
+| GET /jobs returns jobs that were marked inactive | "Check that the endpoint filters on `Job.is_active == True` and that you're testing against the right job id — the filter itself is correct as written." |
 | ForeignKey violation on POST /jobs | "The `posted_by` field uses `int(current_user['sub'])` — if sub is missing from the token payload, this fails. Check that `create_access_token` includes 'sub' in the data dict." |
 | /admin/users returns password hashes | "UserOut in schemas.py must not have a password_hash field. Check the schema definition." |
