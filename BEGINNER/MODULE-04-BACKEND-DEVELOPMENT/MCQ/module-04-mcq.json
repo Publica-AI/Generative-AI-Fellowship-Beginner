@@ -1,0 +1,452 @@
+[
+  {
+    "title": "consuming external apis with python",
+    "description": "Purpose of status_code",
+    "type": "multiple choice",
+    "question": "What does the requests library's response.status_code tell you?",
+    "options": "The number of records returned|Whether the request succeeded, failed, or had another outcome|The time the request took in milliseconds|The version of the API being used",
+    "answer": "Whether the request succeeded, failed, or had another outcome",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "consuming external apis with python",
+    "description": "Parsing a JSON response",
+    "type": "multiple choice",
+    "question": "Which method converts a requests Response object's body into a Python dict or list?",
+    "options": "response.text()|response.json()|response.parse()|response.dict()",
+    "answer": "response.json()",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "consuming external apis with python",
+    "description": "Why params= over f-strings",
+    "type": "multiple choice",
+    "question": "Why should you use params= instead of building a URL with an f-string when calling requests.get()?",
+    "options": "params= is faster to type|params= automatically encodes special characters like spaces, which f-strings do not|f-strings cannot be used with requests at all|params= is required for all GET requests",
+    "answer": "params= automatically encodes special characters like spaces, which f-strings do not",
+    "difficulty": "intermediate"
+  },
+  {
+    "title": "consuming external apis with python",
+    "description": "Why timeouts matter",
+    "type": "True or False",
+    "question": "True or False: Calling requests.get() without a timeout means the request could hang indefinitely if the server never responds.",
+    "options": "True|False",
+    "answer": "True",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "working with api keys and authentication",
+    "description": "Bearer authentication scheme",
+    "type": "multiple choice",
+    "question": "In the header {\"Authorization\": f\"Bearer {api_key}\"}, what does \"Bearer\" indicate?",
+    "options": "The name of the API provider|The authentication scheme being used|The HTTP method|The response format",
+    "answer": "The authentication scheme being used",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "working with api keys and authentication",
+    "description": "Safe storage of API keys",
+    "type": "multiple choice",
+    "question": "Where should an API key be stored in a real project?",
+    "options": "Hardcoded directly in main.py|In a .env file, loaded with python-dotenv|In a comment above the function that uses it|In the README.md file",
+    "answer": "In a .env file, loaded with python-dotenv",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "working with api keys and authentication",
+    "description": "Status code for bad credentials",
+    "type": "multiple choice",
+    "question": "What HTTP status code most commonly indicates an invalid or missing API key?",
+    "options": "200|401|404|500",
+    "answer": "401",
+    "difficulty": "intermediate"
+  },
+  {
+    "title": "working with api keys and authentication",
+    "description": "Provider-specific error codes",
+    "type": "True or False",
+    "question": "True or False: Every API provider returns exactly 401 for a bad API key, with no exceptions.",
+    "options": "True|False",
+    "answer": "False",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "introduction to fastapi",
+    "description": "Starting the dev server",
+    "type": "multiple choice",
+    "question": "What command starts a FastAPI development server with automatic reload on code changes?",
+    "options": "python main.py --reload|fastapi run main.py|uvicorn main:app --reload|flask run --reload",
+    "answer": "uvicorn main:app --reload",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "introduction to fastapi",
+    "description": "Automatic documentation",
+    "type": "multiple choice",
+    "question": "What does FastAPI automatically generate at the /docs URL?",
+    "options": "A list of all Python files in the project|Interactive Swagger documentation for testing endpoints|A database schema diagram|A deployment checklist",
+    "answer": "Interactive Swagger documentation for testing endpoints",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "introduction to fastapi",
+    "description": "Default success status code",
+    "type": "multiple choice",
+    "question": "By default, what status code does a FastAPI endpoint return if you just return a Python dict with no status_code specified?",
+    "options": "200|201|204|404",
+    "answer": "200",
+    "difficulty": "intermediate"
+  },
+  {
+    "title": "introduction to fastapi",
+    "description": "How --reload behaves",
+    "type": "True or False",
+    "question": "True or False: Saving changes to main.py while uvicorn --reload is running will automatically restart the server.",
+    "options": "True|False",
+    "answer": "True",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "building api endpoints with fastapi",
+    "description": "Returning a proper 404",
+    "type": "multiple choice",
+    "question": "Which exception should you raise inside a FastAPI endpoint to return a proper 404 error?",
+    "options": "return {\"error\": \"not found\"}|raise HTTPException(status_code=404, detail=\"...\")|raise Exception(\"not found\")|return None",
+    "answer": "raise HTTPException(status_code=404, detail=\"...\")",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "building api endpoints with fastapi",
+    "description": "Safe id generation",
+    "type": "multiple choice",
+    "question": "Why is max(existing_ids) + 1 a safer way to generate a new id than len(list) + 1?",
+    "options": "max() runs faster than len()|len() + 1 can produce a duplicate id once an item has ever been deleted|max() is the only function that works on lists|len() only works on dictionaries",
+    "answer": "len() + 1 can produce a duplicate id once an item has ever been deleted",
+    "difficulty": "intermediate"
+  },
+  {
+    "title": "building api endpoints with fastapi",
+    "description": "Meaning of 204",
+    "type": "multiple choice",
+    "question": "What does Response(status_code=204) with no body indicate to the client?",
+    "options": "The request failed|The request succeeded but there is nothing to return|The server is still processing|The endpoint does not exist",
+    "answer": "The request succeeded but there is nothing to return",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "building api endpoints with fastapi",
+    "description": "Reload wipes in-memory state",
+    "type": "True or False",
+    "question": "True or False: With uvicorn --reload active, saving main.py wipes any data stored only in a Python list back to its original hardcoded state.",
+    "options": "True|False",
+    "answer": "True",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "request and response models with pydantic",
+    "description": "Purpose of a request schema",
+    "type": "multiple choice",
+    "question": "What is the main purpose of a Pydantic BaseModel used as a request body?",
+    "options": "To make the code run faster|To automatically validate incoming data and reject invalid requests with a 422|To connect to a database|To generate a password hash",
+    "answer": "To automatically validate incoming data and reject invalid requests with a 422",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "request and response models with pydantic",
+    "description": "Risk of skipping response_model",
+    "type": "multiple choice",
+    "question": "What is the main risk of returning a raw SQLAlchemy object from an endpoint without a response_model?",
+    "options": "The server always crashes|Every column on the object gets serialized and exposed, even sensitive ones|The response will always be empty|FastAPI refuses to start",
+    "answer": "Every column on the object gets serialized and exposed, even sensitive ones",
+    "difficulty": "intermediate"
+  },
+  {
+    "title": "request and response models with pydantic",
+    "description": "Field validation constraints",
+    "type": "multiple choice",
+    "question": "What does Field(gt=0) enforce on a Pydantic model field?",
+    "options": "The field must be a string|The value must be greater than 0|The field is optional|The value must be exactly 0",
+    "answer": "The value must be greater than 0",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "request and response models with pydantic",
+    "description": "Duplicate route registration",
+    "type": "True or False",
+    "question": "True or False: If two functions are both decorated with @app.get(\"/products/{product_id}\") in the same file, FastAPI will always use whichever one is defined lower in the file.",
+    "options": "True|False",
+    "answer": "False",
+    "difficulty": "advanced"
+  },
+  {
+    "title": "introduction to databases and mysql",
+    "description": "Purpose of WHERE",
+    "type": "multiple choice",
+    "question": "What is the purpose of a WHERE clause in an UPDATE or DELETE statement?",
+    "options": "It formats the output|It limits the statement to specific rows instead of the entire table|It creates a new table|It sorts the results",
+    "answer": "It limits the statement to specific rows instead of the entire table",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "introduction to databases and mysql",
+    "description": "AUTO_INCREMENT behaviour",
+    "type": "multiple choice",
+    "question": "What does AUTO_INCREMENT do on a primary key column?",
+    "options": "Automatically deletes old rows|Automatically assigns the next unique number when a row is inserted|Encrypts the column|Sorts the table alphabetically",
+    "answer": "Automatically assigns the next unique number when a row is inserted",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "introduction to databases and mysql",
+    "description": "Deleting an already-deleted row",
+    "type": "True or False",
+    "question": "True or False: Running DELETE FROM customers WHERE id = 3 a second time, after the row is already deleted, will return an error.",
+    "options": "True|False",
+    "answer": "False",
+    "difficulty": "intermediate"
+  },
+  {
+    "title": "mysql setup and database design",
+    "description": "Correct type for money",
+    "type": "multiple choice",
+    "question": "Which data type should be used to store money values in MySQL to avoid rounding errors?",
+    "options": "FLOAT|DECIMAL(10,2)|TEXT|BOOLEAN",
+    "answer": "DECIMAL(10,2)",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "mysql setup and database design",
+    "description": "Foreign key table order",
+    "type": "multiple choice",
+    "question": "What must exist before you can successfully create a table with a FOREIGN KEY referencing it?",
+    "options": "A backup of the database|The referenced (parent) table|An index on every column|A stored procedure",
+    "answer": "The referenced (parent) table",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "mysql setup and database design",
+    "description": "Foreign key violation error",
+    "type": "multiple choice",
+    "question": "What error does MySQL raise if you try to insert a row with a foreign key value that doesn't exist in the parent table?",
+    "options": "A syntax error|A foreign key constraint violation (error 1452)|Nothing — it inserts NULL instead|A duplicate entry error",
+    "answer": "A foreign key constraint violation (error 1452)",
+    "difficulty": "intermediate"
+  },
+  {
+    "title": "mysql setup and database design",
+    "description": "ALTER TABLE and data loss",
+    "type": "True or False",
+    "question": "True or False: ALTER TABLE requires dropping and recreating a table, which loses all existing data.",
+    "options": "True|False",
+    "answer": "False",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "database integration with fastapi",
+    "description": "Correct declarative_base import",
+    "type": "multiple choice",
+    "question": "In SQLAlchemy 2.0, what is the correct import path for declarative_base?",
+    "options": "from sqlalchemy.ext.declarative import declarative_base|from sqlalchemy.orm import declarative_base|from sqlalchemy import declarative_base|from sqlalchemy.models import declarative_base",
+    "answer": "from sqlalchemy.orm import declarative_base",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "database integration with fastapi",
+    "description": "Why get_db() uses yield",
+    "type": "multiple choice",
+    "question": "Why does get_db() use yield instead of return inside a try/finally block?",
+    "options": "yield is required by Python syntax rules|It lets FastAPI run cleanup code (closing the session) after the request finishes, even if an error occurred|yield makes the function run faster|return would raise an exception",
+    "answer": "It lets FastAPI run cleanup code (closing the session) after the request finishes, even if an error occurred",
+    "difficulty": "intermediate"
+  },
+  {
+    "title": "database integration with fastapi",
+    "description": "One session per request",
+    "type": "multiple choice",
+    "question": "Why is one database session per request safer than one global shared session?",
+    "options": "It uses less memory|SQLAlchemy sessions are not thread-safe, so sharing one across concurrent requests risks corrupting data|Global sessions are not supported by Python|It makes queries run in parallel automatically",
+    "answer": "SQLAlchemy sessions are not thread-safe, so sharing one across concurrent requests risks corrupting data",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "database integration with fastapi",
+    "description": "Skipping response_model behaviour",
+    "type": "True or False",
+    "question": "True or False: On current versions of FastAPI, returning a SQLAlchemy object with no response_model always crashes with a \"not JSON serializable\" error.",
+    "options": "True|False",
+    "answer": "False",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "crud operations with a database",
+    "description": "Steps after db.add()",
+    "type": "multiple choice",
+    "question": "What three steps typically follow db.add(new_object) when creating a new database record?",
+    "options": "db.close(), db.open(), db.save()|db.commit(), db.refresh(new_object), return new_object|db.delete(), db.rollback(), db.exit()|db.validate(), db.print(), db.cache()",
+    "answer": "db.commit(), db.refresh(new_object), return new_object",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "crud operations with a database",
+    "description": "Partial update pattern",
+    "type": "multiple choice",
+    "question": "What does model_dump(exclude_unset=True) return on a PUT request?",
+    "options": "Every field defined on the schema, including ones the client didn't send|Only the fields the client actually included in the request body|An empty dictionary|Only fields with default values",
+    "answer": "Only the fields the client actually included in the request body",
+    "difficulty": "intermediate"
+  },
+  {
+    "title": "crud operations with a database",
+    "description": "Check-before-create vs constraint",
+    "type": "multiple choice",
+    "question": "Why is checking for an existing record before inserting a safer pattern here than relying on a database's IntegrityError?",
+    "options": "It is always faster|It works correctly even when there is no uniqueness constraint enforcing it at the database level|IntegrityError does not exist in MySQL|Checking first is required by FastAPI",
+    "answer": "It works correctly even when there is no uniqueness constraint enforcing it at the database level",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "crud operations with a database",
+    "description": "MySQL persistence vs --reload",
+    "type": "True or False",
+    "question": "True or False: Once product data is stored in MySQL instead of a Python list, restarting the server with --reload no longer wipes it.",
+    "options": "True|False",
+    "answer": "True",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "authentication concepts",
+    "description": "Why bcrypt hashes differ each time",
+    "type": "multiple choice",
+    "question": "Why does hashing the same password twice with bcrypt produce two different results?",
+    "options": "bcrypt is unreliable|Each hash includes a different random salt|The password changes each time|bcrypt only works once per session",
+    "answer": "Each hash includes a different random salt",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "authentication concepts",
+    "description": "JWT signature purpose",
+    "type": "multiple choice",
+    "question": "Which part of a JWT proves it was created by the server and hasn't been tampered with?",
+    "options": "The header|The payload|The signature|The expiry timestamp",
+    "answer": "The signature",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "authentication concepts",
+    "description": "JWT payload is not encrypted",
+    "type": "True or False",
+    "question": "True or False: A JWT's payload is encrypted, so only the server that issued it can read the contents.",
+    "options": "True|False",
+    "answer": "False",
+    "difficulty": "intermediate"
+  },
+  {
+    "title": "implementing user registration and login",
+    "description": "Why the duplicate check runs first",
+    "type": "multiple choice",
+    "question": "Why does the register endpoint check for a duplicate email before hashing the password?",
+    "options": "Hashing must happen after saving to the database|It avoids spending compute time hashing a password that will be rejected anyway|Duplicate checks are impossible after hashing|It is a FastAPI requirement",
+    "answer": "It avoids spending compute time hashing a password that will be rejected anyway",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "implementing user registration and login",
+    "description": "Preventing account enumeration",
+    "type": "multiple choice",
+    "question": "Why do the login endpoint's error messages for \"wrong password\" and \"email not found\" say the exact same thing?",
+    "options": "It is a coding mistake|To prevent an attacker from discovering which emails are registered (account enumeration)|FastAPI does not allow different error messages|It saves memory",
+    "answer": "To prevent an attacker from discovering which emails are registered (account enumeration)",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "implementing user registration and login",
+    "description": "Decoding the bcrypt hash",
+    "type": "multiple choice",
+    "question": "Why should hash_password() decode the result of bcrypt.hashpw() before returning it?",
+    "options": "Decoding makes hashing more secure|bcrypt.hashpw() returns bytes, but the password_hash column stores a plain string|It is required by FastAPI|It speeds up verification later",
+    "answer": "bcrypt.hashpw() returns bytes, but the password_hash column stores a plain string",
+    "difficulty": "intermediate"
+  },
+  {
+    "title": "implementing user registration and login",
+    "description": "response_model filters password_hash",
+    "type": "True or False",
+    "question": "True or False: response_model=UserOut is what keeps the password_hash field out of the register endpoint's response, even though it exists on the User model.",
+    "options": "True|False",
+    "answer": "True",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "jwt authentication in fastapi",
+    "description": "Meaning of the exp claim",
+    "type": "multiple choice",
+    "question": "What does the exp claim in a JWT payload represent?",
+    "options": "The user's email|The token's expiry time|The encryption key|The API version",
+    "answer": "The token's expiry time",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "jwt authentication in fastapi",
+    "description": "Catching PyJWT errors",
+    "type": "multiple choice",
+    "question": "Which exception should get_current_user() catch to handle expired, tampered, or malformed tokens with PyJWT?",
+    "options": "ValueError|jwt.PyJWTError|KeyError|HTTPException",
+    "answer": "jwt.PyJWTError",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "jwt authentication in fastapi",
+    "description": "Signature verification requirement",
+    "type": "multiple choice",
+    "question": "What must be true for jwt.decode() to successfully verify a token's signature?",
+    "options": "The token must be less than 24 hours old|The same SECRET_KEY used to create the token must be used to verify it|The token must contain a role field|The client must send the token twice",
+    "answer": "The same SECRET_KEY used to create the token must be used to verify it",
+    "difficulty": "intermediate"
+  },
+  {
+    "title": "jwt authentication in fastapi",
+    "description": "Changing SECRET_KEY invalidates tokens",
+    "type": "True or False",
+    "question": "True or False: Changing SECRET_KEY in .env invalidates every JWT that was signed with the old key.",
+    "options": "True|False",
+    "answer": "True",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "protecting routes and role-based access",
+    "description": "401 vs 403",
+    "type": "multiple choice",
+    "question": "What is the key difference between a 401 and a 403 response?",
+    "options": "They mean the same thing|401 means the server doesn't know who you are; 403 means it knows but you're not allowed|403 is only used for database errors|401 is only used for GET requests",
+    "answer": "401 means the server doesn't know who you are; 403 means it knows but you're not allowed",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "protecting routes and role-based access",
+    "description": "Authentication before authorisation",
+    "type": "multiple choice",
+    "question": "In require_admin(current_user: dict = Depends(get_current_user)), why does authentication run before authorisation?",
+    "options": "It is faster that way|The system must first know who the user is before it can decide what they're allowed to do|Authorisation always runs first in FastAPI|It is not actually required",
+    "answer": "The system must first know who the user is before it can decide what they're allowed to do",
+    "difficulty": "beginner"
+  },
+  {
+    "title": "protecting routes and role-based access",
+    "description": "Stale role in an old token",
+    "type": "multiple choice",
+    "question": "After promoting a user's role to \"admin\" directly in MySQL, why might they still get 403 on an admin-only endpoint?",
+    "options": "The database update failed silently every time|Their existing JWT still has the old role baked into its payload until they log in again|Admin promotion requires restarting MySQL|403 is unrelated to roles",
+    "answer": "Their existing JWT still has the old role baked into its payload until they log in again",
+    "difficulty": "intermediate"
+  },
+  {
+    "title": "protecting routes and role-based access",
+    "description": "URL prefix is not real protection",
+    "type": "True or False",
+    "question": "True or False: An /admin/ prefix in a URL path automatically enforces admin-only access with no additional code required.",
+    "options": "True|False",
+    "answer": "False",
+    "difficulty": "beginner"
+  }
+]
