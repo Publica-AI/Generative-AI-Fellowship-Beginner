@@ -1,0 +1,45 @@
+{
+  "course": "generative_ai_fellowship_beginner",
+  "module": "Project & Responsible AI",
+  "project_title": "Responsible AI Application Design Report",
+  "project_brief": "## Responsible AI Application Design Report\n\n### Scenario\n\nYou are a junior AI product analyst at a Nigerian company. Your manager has asked you to design — on paper, not in code — an AI application for a real Nigerian business problem, and to produce a written report that a non-technical stakeholder could read to understand both the product idea and how you would build it responsibly. This is your Beginner-level capstone: it draws on everything you have learned across Modules 1–6, but the deliverable is a written report, not a working application.\n\nThis project is process-graded. The rubric scores the specificity and quality of your reasoning and written analysis — not whether any code runs.\n\n---\n\n### What You Must Design\n\nChoose one real Nigerian business context for your AI application — for example, an AI-powered customer support assistant for a Lagos e-commerce store, a document Q&A tool for a Nigerian financial services firm, a staff knowledge-base chatbot for an Abuja organisation, or any other genuine Nigerian use case. Write a single report with the five sections below.\n\n---\n\n### SECTION 1 — Application Design\n\nDescribe, in plain written prose (300–400 words) plus a simple architecture diagram (hand-drawn, ASCII, or tool-generated):\n- A one-paragraph product brief: what the application does, who the Nigerian user is, and what problem it solves\n- The core technical components it would use and why you chose them (e.g. an LLM API for generation, a specific prompt engineering technique from Module 2, a RAG pipeline for grounding answers in real documents, a backend or interface style from Module 4)\n- How the pieces would connect, shown in your architecture diagram\n\nYou are describing what you *would* build and why — you are not building it.\n\n---\n\n### SECTION 2 — Bias & Fairness Analysis\n\nWrite 250–350 words identifying at least two bias or fairness risks specific to your chosen use case (not generic, textbook risks) and explaining how you would mitigate each one — or honestly acknowledging that a risk cannot be fully mitigated within your design and explaining what you would need (more data, more time, a different approach) to address it properly.\n\n---\n\n### SECTION 3 — Data Protection & Cross-Border Analysis\n\nWrite 350–450 words covering:\n- What categories of personal data your application would collect or process (including anything sent to a third-party LLM API), and which NDPA 2023 lawful basis applies to each category\n- How you would prevent personal data from leaking into prompts, embeddings, or logs\n- Which third-party APIs or cloud services your design relies on that are hosted outside Nigeria, and what the cross-border data transfer implications are under the NDPA and (if relevant) GDPR\n- What you would do, at a design level, to address those cross-border implications\n\n---\n\n### SECTION 4 — Transparency Statement\n\nWrite the plain-English disclosure statement (100 words or fewer) you would show to end users of your application — explaining that it uses AI, what it can and cannot do, and how to reach a human when it gives a wrong or unhelpful answer. Follow it with a short paragraph (50–100 words) explaining the choices you made in wording it — what you deliberately kept simple, and what you deliberately did not oversimplify.\n\n---\n\n### SECTION 5 — Executive Summary for a Non-Technical Stakeholder\n\nWrite a one-page summary (250–300 words), addressed to a non-technical stakeholder (e.g. a branch manager or investor), that explains your application idea in plain language and highlights ONE specific responsible-AI decision from Sections 2–4 that you consider the most important, explaining why it matters for this stakeholder's business.\n\n---\n\n### DELIVERABLES\n\n- A single written report (Markdown, Word document, or PDF) containing all five sections above, clearly labelled\n- No code, no repository, and no working application are required — this is a design and analysis deliverable\n- Nigerian business context applied consistently and specifically throughout — generic, context-free answers do not meet the bar",
+  "report_sections": [
+    "Section 1 - Application Design",
+    "Section 2 - Bias & Fairness Analysis",
+    "Section 3 - Data Protection & Cross-Border Analysis",
+    "Section 4 - Transparency Statement",
+    "Section 5 - Executive Summary for a Non-Technical Stakeholder"
+  ],
+  "submission_format": "structured_report",
+  "grading_notes": "This is a non-coding, process-graded written report. There is no single correct application idea or business context — accept any genuine Nigerian use case, and do not penalise the specific technology choices described in Section 1 as long as they are plausible and explained. For Section 2, both bias/fairness risks must be specific to the student's own chosen use case, not generic risks copied from the slides — a generic risk restated without adapting it to the scenario should receive partial marks only. For Section 3, all four required elements (data categories + lawful basis, leakage prevention, cross-border services identified, cross-border mitigation) must be present; a report that only discusses NDPA and ignores cross-border transfer entirely should not receive full marks for this section. For Section 4, the disclosure statement must be plain English under 100 words — legal boilerplate or a statement over the word limit does not meet the bar. For Section 5, the executive summary must be genuinely written for a non-technical reader (no jargon like 'RAG pipeline' or 'embedding' without a plain-language explanation) and must name one specific decision, not a vague claim of being 'responsible.' Do not penalise stylistic differences in report format (Markdown vs. Word vs. PDF) as long as all five sections are present and clearly labelled.",
+  "rubric": {
+    "total_points": 100,
+    "criteria": [
+      {
+        "id": "application_design",
+        "description": "Section 1: A clear product brief names the Nigerian user and the problem solved. Core technical components are named and justified with reasoning specific to the use case, not a generic list. An architecture diagram (hand-drawn, ASCII, or tool-generated) shows how the components connect. The section meets the 300-400 word target for the written prose.",
+        "max_points": 15
+      },
+      {
+        "id": "bias_fairness_analysis",
+        "description": "Section 2: At least two bias or fairness risks are identified, each specific to the student's chosen use case rather than generic or copied from lecture material. Each risk has either a concrete proposed mitigation or an honest acknowledgement of what would be needed to address it properly. Meets the 250-350 word target.",
+        "max_points": 20
+      },
+      {
+        "id": "data_protection_cross_border",
+        "description": "Section 3: Personal data categories are listed with a stated NDPA 2023 lawful basis for each. A concrete plan for preventing leakage into prompts, embeddings, or logs is described. Third-party or cloud services hosted outside Nigeria are identified, and the cross-border transfer implications under NDPA (and GDPR where relevant) are explained along with a mitigation approach. Meets the 350-450 word target.",
+        "max_points": 30
+      },
+      {
+        "id": "transparency_statement",
+        "description": "Section 4: The disclosure statement is written in plain English, is 100 words or fewer, and covers that the system uses AI, what it can and cannot do, and how to reach a human. The follow-up paragraph explains the specific wording choices made.",
+        "max_points": 15
+      },
+      {
+        "id": "executive_summary",
+        "description": "Section 5: The summary is written for a genuinely non-technical reader, avoiding unexplained jargon. It names one specific responsible-AI decision from Sections 2-4 and explains, in business terms, why that decision matters to the stakeholder. Meets the 250-300 word target.",
+        "max_points": 20
+      }
+    ]
+  }
+}

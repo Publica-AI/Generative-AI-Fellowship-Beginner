@@ -1,0 +1,452 @@
+[
+    {
+        "title": "ethical ai - bias, fairness & responsible use",
+        "description": "AI systems are not neutral",
+        "type": "multiple choice",
+        "question": "Why can an AI system not be considered 'neutral' just because it is built from data and math?",
+        "options": "It always uses random numbers|It learns patterns from the world, including unfair patterns|It is programmed by humans who are always biased|It cannot make decisions about people",
+        "answer": "It learns patterns from the world, including unfair patterns",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "ethical ai - bias, fairness & responsible use",
+        "description": "Where bias enters a pipeline",
+        "type": "multiple choice",
+        "question": "At which stages of an AI pipeline can bias enter the system?",
+        "options": "Only during model training|Only during data collection|At every stage — data collection, labelling, feature selection, training, and deployment|Only after deployment",
+        "answer": "At every stage — data collection, labelling, feature selection, training, and deployment",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "ethical ai - bias, fairness & responsible use",
+        "description": "Nigerian loan-scoring example",
+        "type": "multiple choice",
+        "question": "A Nigerian fintech's loan model is trained mostly on salaried employees with formal bank statements. What is the likely result for a market trader with strong daily cash flow but no formal payslip?",
+        "options": "The model will always approve them|The model may score them as high risk due to underrepresentation in the training data|The model will ignore their application entirely|The model will require them to become salaried before applying",
+        "answer": "The model may score them as high risk due to underrepresentation in the training data",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "ethical ai - bias, fairness & responsible use",
+        "description": "Bias through underrepresentation",
+        "type": "True or False",
+        "question": "The Nigerian loan-scoring bias example in the slides is caused by a single bad actor deliberately programming unfairness into the model.",
+        "options": "True|False",
+        "answer": "False",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "ethical ai - bias, fairness & responsible use",
+        "description": "Fairness definitions",
+        "type": "multiple choice",
+        "question": "Which of the following is NOT one of the practical framings of fairness covered in the slides?",
+        "options": "Equal treatment|Equal outcomes|Equal opportunity|Equal profit",
+        "answer": "Equal profit",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "ethical ai - bias, fairness & responsible use",
+        "description": "Fairness definitions can conflict",
+        "type": "True or False",
+        "question": "A model can be 'fair' by one definition of fairness and 'unfair' by another definition at the same time.",
+        "options": "True|False",
+        "answer": "True",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "ethical ai - bias, fairness & responsible use",
+        "description": "Proxy variables",
+        "type": "multiple choice",
+        "question": "A lending model does not use 'gender' as an input, but it does use 'postcode', which strongly correlates with gender in the training data. What is this an example of?",
+        "options": "Data minimisation|A proxy variable reintroducing bias|Purpose limitation|Model interpretability",
+        "answer": "A proxy variable reintroducing bias",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "ethical ai - bias, fairness & responsible use",
+        "description": "Detecting bias",
+        "type": "multiple choice",
+        "question": "Which practical question is recommended for detecting bias before shipping an AI feature?",
+        "options": "Do approval or error rates differ significantly across groups such as gender, location, or income level?|Is the code well-commented?|Does the model run faster than the previous version?|Is the training dataset larger than 1GB?",
+        "answer": "Do approval or error rates differ significantly across groups such as gender, location, or income level?",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "ethical ai - bias, fairness & responsible use",
+        "description": "Removing sensitive fields",
+        "type": "multiple choice",
+        "question": "A team removes the 'gender' field from their model, believing this fixes bias. Why is this belief a misconception according to the slides?",
+        "options": "Removing fields always makes models slower|Other fields can act as proxies and reintroduce the same bias|Removing fields is illegal under Nigerian law|Models cannot function without a gender field",
+        "answer": "Other fields can act as proxies and reintroduce the same bias",
+        "difficulty": "advanced"
+    },
+    {
+        "title": "ethical ai - bias, fairness & responsible use",
+        "description": "Nigerian context considerations",
+        "type": "multiple choice",
+        "question": "Which of the following is highlighted as a fairness consideration specific to Nigerian AI builders?",
+        "options": "Underrepresentation of informal-economy income patterns in formal-sector training data|The high cost of GPUs in Nigeria|The number of Nigerian time zones|The lack of English speakers in Nigeria",
+        "answer": "Underrepresentation of informal-economy income patterns in formal-sector training data",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "data protection for ai builders - ndpa 2023 & gaid 2025 essentials",
+        "description": "What is the NDPA 2023",
+        "type": "multiple choice",
+        "question": "What is the Nigeria Data Protection Act (NDPA) 2023?",
+        "options": "A voluntary industry guideline with no enforcement power|Nigeria's comprehensive federal law on personal data, enforced by the NDPC|An international treaty signed only by EU countries|A technical standard for encrypting databases",
+        "answer": "Nigeria's comprehensive federal law on personal data, enforced by the NDPC",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "data protection for ai builders - ndpa 2023 & gaid 2025 essentials",
+        "description": "Who the NDPA applies to",
+        "type": "multiple choice",
+        "question": "A foreign company based outside Nigeria processes personal data belonging to people located in Nigeria. Does the NDPA apply to that company?",
+        "options": "No, the NDPA only applies to companies physically registered in Nigeria|Yes, the NDPA applies to any organisation processing personal data of people in Nigeria, regardless of where it is based|Only if the company has a Nigerian bank account|Only if the company is larger than 500 employees",
+        "answer": "Yes, the NDPA applies to any organisation processing personal data of people in Nigeria, regardless of where it is based",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "data protection for ai builders - ndpa 2023 & gaid 2025 essentials",
+        "description": "NDPA core principles",
+        "type": "multiple choice",
+        "question": "Which of the following is one of the NDPA's six core principles?",
+        "options": "Maximum data collection|Data minimisation — only collect what you actually need|Unlimited storage duration|Mandatory public data sharing",
+        "answer": "Data minimisation — only collect what you actually need",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "data protection for ai builders - ndpa 2023 & gaid 2025 essentials",
+        "description": "Purpose limitation",
+        "type": "True or False",
+        "question": "Under the purpose limitation principle, a company can collect data for customer support and later quietly reuse it to train a new AI model without informing users.",
+        "options": "True|False",
+        "answer": "False",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "data protection for ai builders - ndpa 2023 & gaid 2025 essentials",
+        "description": "Lawful bases",
+        "type": "multiple choice",
+        "question": "Which of the following is a valid lawful basis for processing personal data under the NDPA?",
+        "options": "Popularity of the product|Contractual necessity — required to deliver a service the user signed up for|The company's marketing budget|The size of the company's server infrastructure",
+        "answer": "Contractual necessity — required to deliver a service the user signed up for",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "data protection for ai builders - ndpa 2023 & gaid 2025 essentials",
+        "description": "Consent scope",
+        "type": "multiple choice",
+        "question": "A user consents to 'get customer support' from a chatbot. Has this user automatically consented to having that conversation used to train the company's AI model?",
+        "options": "Yes, all consent covers all future uses|No, consent must be specific to the actual use — a new lawful basis or fresh consent is needed for AI training|Yes, but only if the company is a startup|No consent is ever required for AI training",
+        "answer": "No, consent must be specific to the actual use — a new lawful basis or fresh consent is needed for AI training",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "data protection for ai builders - ndpa 2023 & gaid 2025 essentials",
+        "description": "Data subject rights",
+        "type": "multiple choice",
+        "question": "Which of these is NOT listed as a data subject right under the NDPA?",
+        "options": "Access — knowing what personal data is held about them|Deletion — requesting erasure of their data|Ownership of the company holding their data|Correction — having inaccurate data fixed",
+        "answer": "Ownership of the company holding their data",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "data protection for ai builders - ndpa 2023 & gaid 2025 essentials",
+        "description": "What GAID 2025 adds",
+        "type": "multiple choice",
+        "question": "What does the General Application and Implementation Directive (GAID) 2025 primarily do?",
+        "options": "Replaces the NDPA entirely with a new law|Turns the NDPA's principles into detailed, operational compliance rules (registration, DPOs, audits, DPIAs)|Removes the requirement for a lawful basis|Applies only to government agencies",
+        "answer": "Turns the NDPA's principles into detailed, operational compliance rules (registration, DPOs, audits, DPIAs)",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "data protection for ai builders - ndpa 2023 & gaid 2025 essentials",
+        "description": "Data Controllers of Major Importance",
+        "type": "multiple choice",
+        "question": "Why should a small AI startup plan for 'Major Importance' obligations before it scales, according to the slides?",
+        "options": "Because all startups are automatically classified as Major Importance from day one|Because a small team can quickly grow into Major Importance status once an AI feature scales and stores data at volume|Because Major Importance status is only assigned by manual government inspection|Because it has no real practical consequence for a startup",
+        "answer": "Because a small team can quickly grow into Major Importance status once an AI feature scales and stores data at volume",
+        "difficulty": "advanced"
+    },
+    {
+        "title": "data protection for ai builders - ndpa 2023 & gaid 2025 essentials",
+        "description": "Cross-border transfer basics",
+        "type": "multiple choice",
+        "question": "A Nigerian app sends a prompt containing a customer's phone number to a foreign-hosted LLM API. What does this action represent under the NDPA?",
+        "options": "Nothing significant, since it is just an API call|A cross-border data transfer that needs a valid legal basis|A violation only if the customer is outside Nigeria|An action only regulated if the amount of data exceeds 1GB",
+        "answer": "A cross-border data transfer that needs a valid legal basis",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "handling personal data in llm applications & rag pipelines",
+        "description": "Risk points in an LLM/RAG pipeline",
+        "type": "multiple choice",
+        "question": "Which of the following is NOT identified as a place personal data can sit in an LLM or RAG pipeline?",
+        "options": "The prompt sent to the model|The embeddings generated from ingested documents|The logs that record requests and responses|The programming language used to write the backend",
+        "answer": "The programming language used to write the backend",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "handling personal data in llm applications & rag pipelines",
+        "description": "Personal data in prompts",
+        "type": "multiple choice",
+        "question": "A support chatbot includes a user's name, account number, and order history in a prompt to 'personalise' the response. What risk does this create?",
+        "options": "No risk, since prompts are never stored|The personal data may be logged by the system or the LLM provider, or reflected back in the output|It always improves the accuracy of the response with zero downside|It automatically anonymises the data",
+        "answer": "The personal data may be logged by the system or the LLM provider, or reflected back in the output",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "handling personal data in llm applications & rag pipelines",
+        "description": "Embeddings and personal data",
+        "type": "True or False",
+        "question": "An embedding is 'just a vector of numbers,' so it can never contain or be linked to personal data.",
+        "options": "True|False",
+        "answer": "False",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "handling personal data in llm applications & rag pipelines",
+        "description": "Why embeddings are not automatically anonymous",
+        "type": "multiple choice",
+        "question": "Why does a vector database of ingested support tickets inherit the same data protection obligations as a normal database, according to the slides?",
+        "options": "Because vector databases are always slower|Because the embedding is linked to the original chunk stored alongside it, which may contain personal data|Because vector databases cannot use access control|Because embeddings are illegal to store in Nigeria",
+        "answer": "Because the embedding is linked to the original chunk stored alongside it, which may contain personal data",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "handling personal data in llm applications & rag pipelines",
+        "description": "Logs as a leak point",
+        "type": "multiple choice",
+        "question": "Why are debugging logs described as 'one of the most overlooked leak points' for personal data?",
+        "options": "Logs are always encrypted by default|Logs are built to capture everything by default, often with looser access controls and no defined retention period|Logs are never accessible to developers|Logs cannot contain any text data",
+        "answer": "Logs are built to capture everything by default, often with looser access controls and no defined retention period",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "handling personal data in llm applications & rag pipelines",
+        "description": "Redaction vs anonymisation vs pseudonymisation",
+        "type": "multiple choice",
+        "question": "Which technique replaces an identifying field with a token that can be reversed only with a separate key (e.g. 'Customer_00423')?",
+        "options": "Redaction|Anonymisation|Pseudonymisation|Encryption at rest",
+        "answer": "Pseudonymisation",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "handling personal data in llm applications & rag pipelines",
+        "description": "Redact before or after ingestion",
+        "type": "multiple choice",
+        "question": "Why is redacting personal data before ingestion into a RAG vector store recommended over redacting after the fact?",
+        "options": "Redacting after ingestion is actually faster|Once data is embedded and indexed, removing it later requires re-processing the whole pipeline, which is far more costly|Redacting before ingestion is required by international law only|There is no practical difference between the two approaches",
+        "answer": "Once data is embedded and indexed, removing it later requires re-processing the whole pipeline, which is far more costly",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "handling personal data in llm applications & rag pipelines",
+        "description": "Deletion requests and vector stores",
+        "type": "multiple choice",
+        "question": "A user requests deletion of their personal data. Besides the main database, which of these must a compliant RAG system also address?",
+        "options": "Only the company's marketing emails|The embedding vectors, cached retrieval results, and logs referencing that content|Only the frontend UI cache|Nothing else — deleting from the main database is always sufficient",
+        "answer": "The embedding vectors, cached retrieval results, and logs referencing that content",
+        "difficulty": "advanced"
+    },
+    {
+        "title": "handling personal data in llm applications & rag pipelines",
+        "description": "Sending data to third-party LLM APIs safely",
+        "type": "multiple choice",
+        "question": "Which of the following is a recommended safeguard when sending user data to a third-party LLM API?",
+        "options": "Always send the user's full real name for accuracy|Use placeholders where possible, such as sending 'Customer_00423' instead of a real name|Avoid checking the provider's data retention terms to save time|Send the entire raw document regardless of relevance",
+        "answer": "Use placeholders where possible, such as sending 'Customer_00423' instead of a real name",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "handling personal data in llm applications & rag pipelines",
+        "description": "The 'delete everything about me' test",
+        "type": "True or False",
+        "question": "According to the slides, if a team cannot honestly answer 'yes' to 'if a user asked us to delete everything about them tomorrow, could we actually do it?', the feature is considered ready to ship.",
+        "options": "True|False",
+        "answer": "False",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "international context - gdpr & cross-border data",
+        "description": "What is GDPR",
+        "type": "multiple choice",
+        "question": "What is the General Data Protection Regulation (GDPR)?",
+        "options": "A Nigerian data protection law|The European Union's data protection law, applying to organisations processing personal data of people in the EU|A voluntary certification for AI companies|A United Nations treaty on internet access",
+        "answer": "The European Union's data protection law, applying to organisations processing personal data of people in the EU",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "international context - gdpr & cross-border data",
+        "description": "Why a Nigerian AI builder needs to know GDPR",
+        "type": "multiple choice",
+        "question": "Why might GDPR matter to a Nigerian AI builder who never sells to Europe?",
+        "options": "It never matters if you don't sell to Europe|LLM API providers and cloud vector database providers may operate under GDPR-aligned terms that shape the tools you build with|GDPR only applies to hardware manufacturers|GDPR replaced the NDPA in 2023",
+        "answer": "LLM API providers and cloud vector database providers may operate under GDPR-aligned terms that shape the tools you build with",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "international context - gdpr & cross-border data",
+        "description": "NDPA and GDPR relationship",
+        "type": "True or False",
+        "question": "The NDPA and GDPR share largely the same core principles, since the NDPA was deliberately modelled on GDPR's structure and concepts.",
+        "options": "True|False",
+        "answer": "True",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "international context - gdpr & cross-border data",
+        "description": "GDPR's extra emphasis",
+        "type": "multiple choice",
+        "question": "Which principle does the slide deck highlight as GDPR's extra emphasis compared to the NDPA's core principles?",
+        "options": "Accountability — organisations must be able to demonstrate compliance, not just claim it|Unlimited data retention|Mandatory public data sharing|Zero data minimisation requirements",
+        "answer": "Accountability — organisations must be able to demonstrate compliance, not just claim it",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "international context - gdpr & cross-border data",
+        "description": "Cross-border transfer conditions",
+        "type": "multiple choice",
+        "question": "Under both GDPR and the NDPA, when is transferring personal data outside the country's jurisdiction generally allowed?",
+        "options": "Whenever the sending company wants to, with no conditions|When adequacy, appropriate safeguards, or a specific exception applies|Only if the receiving company is a nonprofit|Only on weekdays",
+        "answer": "When adequacy, appropriate safeguards, or a specific exception applies",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "international context - gdpr & cross-border data",
+        "description": "Foreign-hosted LLM APIs as a transfer",
+        "type": "multiple choice",
+        "question": "A Nigerian app sends a prompt containing personal data to a US-hosted LLM API. What does this represent?",
+        "options": "Nothing — it is only a transfer if the servers are in Nigeria|A cross-border data transfer under the NDPA, and under GDPR if EU user data is involved|A transfer only if the API call fails|An action with no legal significance since it is 'just an API call'",
+        "answer": "A cross-border data transfer under the NDPA, and under GDPR if EU user data is involved",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "international context - gdpr & cross-border data",
+        "description": "Cloud vector databases and cross-border risk",
+        "type": "multiple choice",
+        "question": "Why might a managed vector database service create cross-border transfer obligations?",
+        "options": "Vector databases never store any real content|Many managed vector database services run on cloud infrastructure hosted outside Nigeria, so embedded documents may cross borders|Vector databases are always hosted in Nigeria by law|Cross-border rules do not apply to embeddings, only raw text",
+        "answer": "Many managed vector database services run on cloud infrastructure hosted outside Nigeria, so embedded documents may cross borders",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "international context - gdpr & cross-border data",
+        "description": "Common misconception about encryption",
+        "type": "multiple choice",
+        "question": "Why is 'encryption in transit solves the legal issue' identified as a misconception?",
+        "options": "Encryption in transit is not a real technology|Encryption protects data from interception but does not change who has access to the data at the destination|Encryption is illegal to use across borders|Encryption automatically satisfies every lawful basis requirement",
+        "answer": "Encryption protects data from interception but does not change who has access to the data at the destination",
+        "difficulty": "advanced"
+    },
+    {
+        "title": "international context - gdpr & cross-border data",
+        "description": "Reducing cross-border risk",
+        "type": "multiple choice",
+        "question": "Which practical design choice is recommended to reduce cross-border data transfer risk?",
+        "options": "Send the maximum amount of raw data possible for accuracy|Minimise or use placeholders for personal data before it leaves the country, and document every transfer|Avoid documenting any data transfers to reduce paperwork|Choose vendors at random regardless of their published transfer safeguards",
+        "answer": "Minimise or use placeholders for personal data before it leaves the country, and document every transfer",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "international context - gdpr & cross-border data",
+        "description": "Vendor privacy policy misconception",
+        "type": "True or False",
+        "question": "According to the slides, using a cloud provider with a good privacy policy fully removes the Nigerian business's own responsibility for lawful data processing.",
+        "options": "True|False",
+        "answer": "False",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "transparency & explainability in ai",
+        "description": "Why transparency matters",
+        "type": "multiple choice",
+        "question": "According to the slides, why can a system be accurate, fair, and legally compliant, yet still fail its users?",
+        "options": "Because compliance and fairness are impossible to achieve together|Because if nobody can tell how or why the system reached its conclusions, users cannot trust or judge it|Because fair systems are always slower|Because legal compliance guarantees good UX",
+        "answer": "Because if nobody can tell how or why the system reached its conclusions, users cannot trust or judge it",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "transparency & explainability in ai",
+        "description": "Interpretability vs explainability",
+        "type": "multiple choice",
+        "question": "What is the difference between interpretability and explainability as defined in the slides?",
+        "options": "They are exactly the same concept with different names|Interpretability is how directly a person can understand a model's internal logic; explainability is the broader practice of providing understandable explanations for outputs|Interpretability only applies to LLMs; explainability only applies to decision trees|Explainability means the model has no limitations",
+        "answer": "Interpretability is how directly a person can understand a model's internal logic; explainability is the broader practice of providing understandable explanations for outputs",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "transparency & explainability in ai",
+        "description": "Explainable systems around complex models",
+        "type": "True or False",
+        "question": "According to the slides, you can build an explainable system around a large, non-interpretable model like an LLM, even without being able to trace its internal logic.",
+        "options": "True|False",
+        "answer": "True",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "transparency & explainability in ai",
+        "description": "Practical explainability techniques",
+        "type": "multiple choice",
+        "question": "Which of the following is a practical, low-effort technique for making an AI system more explainable?",
+        "options": "Hiding all reasoning to keep responses short|Citing sources for a RAG system's response, showing which retrieved documents informed it|Never disclosing when the system is uncertain|Removing all documentation of the system's limitations",
+        "answer": "Citing sources for a RAG system's response, showing which retrieved documents informed it",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "transparency & explainability in ai",
+        "description": "The loan decision example",
+        "type": "multiple choice",
+        "question": "In the loan-decision case example, what does the explainable version of a declined application provide that the non-explainable version does not?",
+        "options": "A faster processing time|The primary factors behind the decision and a genuine path forward for the applicant|A larger loan amount automatically|Removal of the need for any human review",
+        "answer": "The primary factors behind the decision and a genuine path forward for the applicant",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "transparency & explainability in ai",
+        "description": "Disclosing AI use",
+        "type": "multiple choice",
+        "question": "Which of these is recommended good practice for disclosing AI use to end users?",
+        "options": "Designing chatbots to seem human without disclosure, to improve engagement|Clearly labelling AI-generated content and giving users a way to reach a human for high-stakes decisions|Burying the AI disclosure deep inside the terms-of-service document|Never explaining what the AI system can and cannot do",
+        "answer": "Clearly labelling AI-generated content and giving users a way to reach a human for high-stakes decisions",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "transparency & explainability in ai",
+        "description": "Documenting limitations honestly",
+        "type": "multiple choice",
+        "question": "Why does the module recommend a 'known limitations' section over hiding a system's blind spots?",
+        "options": "Because regulators require exactly 500 words of documentation|Because honest documentation of limitations builds more trust than a system that quietly hopes nobody notices its blind spots|Because hiding limitations is illegal in all cases|Because documentation has no effect on user trust",
+        "answer": "Because honest documentation of limitations builds more trust than a system that quietly hopes nobody notices its blind spots",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "transparency & explainability in ai",
+        "description": "Regulators and explainability",
+        "type": "multiple choice",
+        "question": "Why do regulators increasingly expect organisations to be able to explain automated decisions?",
+        "options": "Because explanations make systems run faster|Because in a dispute, 'the model decided and we don't know why' is not a defensible position, and explainability supports accountability|Because explanations are only needed for non-AI systems|Because regulators only care about server uptime",
+        "answer": "Because in a dispute, 'the model decided and we don't know why' is not a defensible position, and explainability supports accountability",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "transparency & explainability in ai",
+        "description": "Bringing the module together",
+        "type": "multiple choice",
+        "question": "How does the final slide of the module describe the relationship between bias awareness, data protection, and transparency?",
+        "options": "As five unrelated, separate compliance tasks with no connection|As one habit: building AI you could confidently explain to the person it affects|As a checklist that only applies to large companies|As requirements that only matter after a regulator complaint",
+        "answer": "As one habit: building AI you could confidently explain to the person it affects",
+        "difficulty": "advanced"
+    },
+    {
+        "title": "transparency & explainability in ai",
+        "description": "Confidence indicators",
+        "type": "True or False",
+        "question": "Using confidence indicators means presenting every AI output with equal confidence regardless of how certain the system actually is.",
+        "options": "True|False",
+        "answer": "False",
+        "difficulty": "beginner"
+    }
+]
