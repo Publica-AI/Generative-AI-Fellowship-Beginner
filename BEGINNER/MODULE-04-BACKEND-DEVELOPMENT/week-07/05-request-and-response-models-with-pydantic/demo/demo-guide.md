@@ -1,5 +1,5 @@
 ﻿# Demo Guide - Request & Response Models with Pydantic
-**Module 4, Topic 5 | Estimated duration: 35â€“40 minutes**
+**Module 4, Topic 5 | Estimated duration: 35-40 minutes**
 
 ---
 
@@ -19,6 +19,8 @@
 1. Continue from the `naija-backend/` folder from Topic 4
 2. Server should be stopped - `CTRL+C`
 3. We will update `main.py` progressively during the demo
+
+> **Instructor note:** Part 3's `create_product` uses `max(p["id"] for p in products) + 1`, the same collision-safe pattern from Topic 4 — not `len(products) + 1`, which would break the first time a product has ever been deleted. Part 6 explicitly says to replace the existing `get_product` function rather than add a second one, since FastAPI would silently keep the first-registered route active and never call a duplicate.
 
 ---
 
@@ -82,10 +84,12 @@ products = [
 @app.post("/products", status_code=201)
 def create_product(product: ProductCreate):
     new_product = product.model_dump()
-    new_product["id"] = len(products) + 1
+    new_product["id"] = max(p["id"] for p in products) + 1
     products.append(new_product)
     return new_product
 ```
+
+> "This is the same `max(...) + 1` pattern from Topic 4, not `len(products) + 1`. That distinction matters: `len()` only works if ids and count always stay in sync — the moment a product is ever deleted, `len()` can hand out an id that already belongs to a surviving product. `max(existing ids) + 1` never collides, because it's based on the highest id that has ever existed, not how many items happen to be left right now."
 
 **Start the server and open /docs.**
 
@@ -105,7 +109,7 @@ def create_product(product: ProductCreate):
 ```json
 {"name": "Dangote Cement 50kg", "price": "expensive", "category": "construction"}
 ```
-> "422. Read the error message - it tells us exactly: body â†’ price â†’ 'Input should be a valid number'."
+> "422. Read the error message - it tells us exactly: body → price → 'Input should be a valid number'."
 
 **Test 3 - Missing required field:**
 ```json
@@ -154,7 +158,8 @@ def update_product(product_id: int, updated: ProductUpdate):
 
 ### Part 6 - Response Model (5 min)
 
-**Add a response model and use it on GET one:**
+**Find the existing `get_product` function from Topic 4 and replace it entirely with this version** — don't paste this in as a second, separate function. FastAPI registers routes in the order they're defined, and `GET /products/{product_id}` already exists from Topic 4; if both versions are left in the file, the old one (which doesn't filter `stock`) stays active and this new one is silently never called.
+
 ```python
 class ProductResponse(BaseModel):
     id: int
@@ -175,6 +180,8 @@ def get_product(product_id: int):
 
 > "The product has a stock field. We chose not to show it to customers. FastAPI filters it out automatically because stock is not in ProductResponse."
 
+> "If you test this and stock is still showing up, that's the sign the old Topic 4 function is still in the file somewhere above this one — search for `def get_product` and make sure there's only one."
+
 ---
 
 ## Common Student Issues to Watch For
@@ -183,8 +190,8 @@ def get_product(product_id: int):
 |-------|-------------|
 | `AttributeError: 'dict' object has no attribute 'model_dump'` | "You are still passing a dict to the function, not a Pydantic model. Check the type annotation is `ProductCreate`, not `dict`." |
 | 422 on valid-looking request | "Check your Field validators - price must be gt=0, not gte=0. A price of 0 would fail gt=0." |
-| `ImportError: cannot import name 'Field'` | "Change the import to `from pydantic import BaseModel, Field`." |
-| Response model not filtering fields | "Check that `response_model=ProductResponse` is in the decorator, not the function body." |
+| `NameError: name 'Field' is not defined` | "Change the import to `from pydantic import BaseModel, Field` - you're using Field without importing it." |
+| Response model not filtering fields | "Check that `response_model=ProductResponse` is in the decorator, not the function body — and check there isn't a second, older `get_product` function still in the file from Topic 4." |
 
 ---
 
@@ -198,4 +205,3 @@ Students now have a complete, validated FastAPI Products API with:
 - Automatic /docs schema
 
 **Up Next:** Week 8 - Databases + Authentication. We connect to MySQL so data persists, and add user registration and JWT login.
-
