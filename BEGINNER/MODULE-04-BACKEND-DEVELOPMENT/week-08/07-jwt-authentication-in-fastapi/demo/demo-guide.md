@@ -5,7 +5,7 @@
 
 ## What This Demo Teaches
 
-- Installing python-jose and loading SECRET_KEY from .env
+- Installing PyJWT and loading SECRET_KEY from .env
 - Adding `create_access_token()` to auth.py
 - Updating POST /login to return a real JWT
 - Decoding the JWT at jwt.io to inspect the payload
@@ -25,15 +25,17 @@
 
 > **Tell students:** "Everything we built in Topics 3–6 stays exactly as is. We are adding JWT creation and verification to auth.py, updating the one return line in login, and adding one new endpoint. Small changes, big impact."
 
+> **Instructor note:** this version uses `PyJWT` instead of `python-jose[cryptography]`. Both work — I verified `python-jose` end-to-end and it's not broken — but `PyJWT` is more actively maintained and is what FastAPI's own current documentation recommends, so this was updated while `auth.py` was already being touched for the Topic 5-6 hashing fix. The functions, their signatures, and everything students observe in `/docs` and at jwt.io are identical either way — only the import and the exception class name change (`JWTError` → `PyJWTError`).
+
 ---
 
 ## Demo Steps
 
-### Part 1 — Install python-jose and Update .env (5 min)
+### Part 1 — Install PyJWT and Update .env (5 min)
 
 **In the terminal:**
 ```bash
-pip install python-jose[cryptography]
+pip install pyjwt
 ```
 
 **Check .env has a SECRET_KEY.** If not, generate one:
@@ -57,15 +59,14 @@ ACCESS_TOKEN_EXPIRE_MINUTES=30
 
 **Open `auth.py`. The current file:**
 ```python
-from passlib.context import CryptContext
-
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+import bcrypt
 
 def hash_password(plain_password: str) -> str:
-    return pwd_context.hash(plain_password)
+    hashed = bcrypt.hashpw(plain_password.encode(), bcrypt.gensalt())
+    return hashed.decode()
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    return pwd_context.verify(plain_password, hashed_password)
+    return bcrypt.checkpw(plain_password.encode(), hashed_password.encode())
 ```
 
 **Add to auth.py — the JWT imports and config:**
@@ -73,7 +74,7 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
 import os
 from datetime import datetime, timedelta, timezone
 from dotenv import load_dotenv
-from jose import JWTError, jwt
+import jwt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 
@@ -94,6 +95,8 @@ def create_access_token(data: dict) -> str:
     to_encode["exp"] = expire
     return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
 ```
+
+> "PyJWT accepts a datetime object directly for `exp` — it converts it to the timestamp format a JWT needs automatically. You don't need to do that conversion yourself."
 
 **Test it immediately in the terminal:**
 ```python
@@ -172,7 +175,7 @@ def get_current_user(token: str = Depends(oauth2_scheme)):
         if user_id is None:
             raise credentials_exception
         return payload
-    except JWTError:
+    except jwt.PyJWTError:
         raise credentials_exception
 ```
 
@@ -183,7 +186,7 @@ Walk through the function:
 2. `jwt.decode()` — verifies signature + checks expiry in one call
 3. `payload.get("sub")` — extract the user id
 4. `return payload` — the endpoint receives the decoded user data
-5. `except JWTError` — catches everything: expired, tampered, malformed → 401
+5. `except jwt.PyJWTError` — catches everything: expired, tampered, malformed → 401
 
 ---
 
@@ -240,12 +243,18 @@ def create_product(
     db: Session = Depends(get_db),
     current_user: dict = Depends(get_current_user)
 ):
+    existing_product = db.query(Product).filter(Product.name == product.name).first()
+    if existing_product:
+        raise HTTPException(status_code=400, detail="A product with this name already exists")
+
     new_product = Product(**product.model_dump())
     db.add(new_product)
     db.commit()
     db.refresh(new_product)
     return new_product
 ```
+
+> "One line added: `current_user: dict = Depends(get_current_user)`. The duplicate-name check from Topic 4 is untouched — this endpoint now requires both a valid product AND a valid login."
 
 **Test — try POST /products without a token:**
 
@@ -265,7 +274,7 @@ def create_product(
 | Login returns a short token — `user_id_1` instead of a JWT | "You are importing get_current_user but not create_access_token. Update the import line and check that the login endpoint calls create_access_token()." |
 | /docs does not show the Authorize button | "Check that `oauth2_scheme = OAuth2PasswordBearer(tokenUrl='/login')` is declared in auth.py and that auth.py is imported in main.py." |
 | GET /me returns 401 even after authorizing | "In the /docs Authorize dialog, make sure you pasted only the token value — not the full JSON response. The field expects just the token string." |
-| `JWTError: Signature verification failed` | "The SECRET_KEY used to create the token and the one used to verify it must be the same. If you changed .env after creating the token, log in again to get a fresh token." |
+| `jwt.exceptions.InvalidSignatureError` | "The SECRET_KEY used to create the token and the one used to verify it must be the same. If you changed .env after creating the token, log in again to get a fresh token." |
 | Token decodes fine at jwt.io but server returns 401 | "jwt.io does not know your SECRET_KEY — it cannot verify the signature. That is expected. The server can verify it because it has the key." |
 
 ---

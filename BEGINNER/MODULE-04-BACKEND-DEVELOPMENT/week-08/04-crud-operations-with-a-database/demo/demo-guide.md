@@ -7,10 +7,10 @@
 
 - Adding `ProductCreate` and `ProductUpdate` schemas to schemas.py
 - Writing the POST endpoint — `db.add()`, `db.commit()`, `db.refresh()`
+- Preventing duplicate products by checking before creating, not after
 - Adding optional filters and pagination to GET /products
 - Writing the PUT endpoint — `model_dump(exclude_unset=True)` and `setattr()`
 - Writing the DELETE endpoint — 204 No Content
-- Handling `IntegrityError` with `db.rollback()` and a 400 response
 - Adding the User model for use in Topics 5–8
 
 ---
@@ -23,6 +23,8 @@
 4. VS Code open with the project, terminal ready inside the project folder
 
 > **Tell students:** "Topic 3 gave you the ability to read from the database. Today you complete the picture — create, update, and delete. By the end you will have a fully working backend API."
+
+> **Instructor note:** the duplicate-prevention pattern in Part 2 was corrected. The original version tried to catch a database error (`IntegrityError`) when a duplicate product name was inserted — but the `products` table has no uniqueness rule on `name`, so that error never actually happened, and the "duplicate prevention" test would silently succeed instead of returning 400. The fix here checks for an existing product *before* trying to save — the same pattern Topic 6 already uses for duplicate email registration. No database schema change needed.
 
 ---
 
@@ -56,7 +58,6 @@ class ProductUpdate(BaseModel):
 **Open `main.py`. Update the imports:**
 ```python
 from fastapi import FastAPI, Depends, HTTPException, status, Response
-from sqlalchemy.exc import IntegrityError
 from schemas import ProductCreate, ProductOut, ProductUpdate
 ```
 
@@ -64,16 +65,18 @@ from schemas import ProductCreate, ProductOut, ProductUpdate
 ```python
 @app.post("/products", response_model=ProductOut, status_code=status.HTTP_201_CREATED)
 def create_product(product: ProductCreate, db: Session = Depends(get_db)):
-    new_product = Product(**product.model_dump())
-    try:
-        db.add(new_product)
-        db.commit()
-        db.refresh(new_product)
-        return new_product
-    except IntegrityError:
-        db.rollback()
+    existing_product = db.query(Product).filter(Product.name == product.name).first()
+    if existing_product:
         raise HTTPException(status_code=400, detail="A product with this name already exists")
+
+    new_product = Product(**product.model_dump())
+    db.add(new_product)
+    db.commit()
+    db.refresh(new_product)
+    return new_product
 ```
+
+> "Before we save anything, we check: does a product with this exact name already exist? We query for it first. If we find one, we reject the request right there and never touch the database's write path. If we don't, we go ahead and create it."
 
 **Start the server:**
 ```bash
@@ -94,9 +97,9 @@ Request body to type in /docs:
 
 > "Watch the response — status 201, and the response includes an id field. That id came from MySQL. We did not send it; MySQL generated it. db.refresh() pulled it back into our object."
 
-**Test the duplicate prevention** — try posting the same product name again:
+**Test the duplicate prevention** — try posting the exact same product name again:
 
-> "Status 400. Clean error message. Without the try/except, this would have been a 500 with a raw MySQL error message leaking database internals. Always handle IntegrityError."
+> "Status 400. 'A product with this name already exists.' We caught it before it ever reached the database — the same check-before-you-act pattern you'll see again in Topic 6 for duplicate email registration."
 
 ---
 
@@ -233,7 +236,7 @@ Base.metadata.create_all(bind=engine)
 
 Restart uvicorn, then remove the create_all call.
 
-> "The users table is now in MySQL. Notice that password_hash is in the model but NOT in UserOut. That means it will never appear in any API response that uses UserOut as its response_model. This is intentional security — hashed passwords stay in the database."
+> "The users table is now in MySQL. Notice that password_hash is in the model but NOT in UserOut. That means it will never appear in any API response that uses UserOut as its response_model. This is intentional security — hashed passwords stay in the database. Notice this is the same idea as Product's description and created_at from Topic 3 — response schemas control exactly what leaves an endpoint."
 
 ---
 
@@ -245,7 +248,7 @@ Restart uvicorn, then remove the create_all call.
 - `UserOut` — output schema for users (no password_hash)
 
 **main.py additions:**
-- `POST /products` — create with add/commit/refresh and IntegrityError handling
+- `POST /products` — checks for an existing name before creating, then add/commit/refresh
 - Updated `GET /products` — optional category filter + skip/limit pagination
 - `PUT /products/{id}` — partial update with model_dump(exclude_unset=True)
 - `DELETE /products/{id}` — delete with 204 response
@@ -260,7 +263,7 @@ Restart uvicorn, then remove the create_all call.
 | Issue | What to say |
 |-------|-------------|
 | POST returns 500 with "object is not JSON serializable" | "Check that your response_model is set to ProductOut and that ProductOut has `from_attributes = True` in its Config." |
-| IntegrityError not caught — 500 returned | "The try/except must wrap `db.add()`, `db.commit()`, and `db.refresh()` together. Make sure the except block calls `db.rollback()` before raising HTTPException." |
+| POST succeeds even when posting a duplicate name | "Check that the existing-product query runs BEFORE `db.add()`, and that it filters on the exact field the client sent — `Product.name == product.name`." |
 | PUT updates all fields to None | "You are using `model_dump()` instead of `model_dump(exclude_unset=True)`. The `exclude_unset=True` is essential for partial updates." |
 | DELETE returns 200 instead of 204 | "Set `status_code=status.HTTP_204_NO_CONTENT` on the decorator and return `Response(status_code=status.HTTP_204_NO_CONTENT)` explicitly." |
 | model_dump() not found | "If you are on an older version of Pydantic (v1), use `.dict()` instead of `.model_dump()`. Run `pip show pydantic` to check your version." |

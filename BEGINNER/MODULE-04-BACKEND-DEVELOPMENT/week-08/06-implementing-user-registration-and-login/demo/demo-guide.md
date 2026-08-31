@@ -19,9 +19,11 @@
 1. The `naija-backend/` project from Topics 3–4 is open in VS Code
 2. MySQL is running and the `naija_backend` database has the users table (created in Topic 4)
 3. Uvicorn is stopped
-4. The `passlib[bcrypt]` package should already be installed (from Topic 5 demo) — verify: `pip show passlib`
+4. The `bcrypt` package should already be installed (from Topic 5 demo) — verify: `pip show bcrypt`
 
 > **Tell students:** "Today we turn authentication concepts into working code. By the end you will register a user, log in, and get back a token — using real password hashing. The token is still a placeholder today; Topic 7 makes it a proper JWT."
+
+> **Instructor note:** `auth.py` now uses `bcrypt` directly instead of `passlib[bcrypt]`, matching the Topic 5 fix. `hash_password()` and `verify_password()` keep the exact same signatures as before (`str` in, `str`/`bool` out), so nothing else in this topic changes — `main.py`'s register and login endpoints are identical either way.
 
 ---
 
@@ -31,18 +33,17 @@
 
 **Create a new file called `auth.py` in the project root:**
 ```python
-from passlib.context import CryptContext
-
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+import bcrypt
 
 def hash_password(plain_password: str) -> str:
-    return pwd_context.hash(plain_password)
+    hashed = bcrypt.hashpw(plain_password.encode(), bcrypt.gensalt())
+    return hashed.decode()
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    return pwd_context.verify(plain_password, hashed_password)
+    return bcrypt.checkpw(plain_password.encode(), hashed_password.encode())
 ```
 
-> "Nine lines. This is all the hashing logic our application needs. hash_password() is called at registration. verify_password() is called at login. Everything else in auth.py — the JWT functions — comes in Topic 7."
+> "Seven lines. This is all the hashing logic our application needs. `hash_password()` is called at registration — it hashes the password and decodes the result back to a plain string, because our `password_hash` column is a VARCHAR, not raw bytes. `verify_password()` is called at login — it encodes the stored hash back to bytes so bcrypt can compare it. Everything else in auth.py — the JWT functions — comes in Topic 7."
 
 **Test it quickly in the terminal:**
 ```python
@@ -228,15 +229,14 @@ Point to each column:
 
 **auth.py (new file):**
 ```python
-from passlib.context import CryptContext
-
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+import bcrypt
 
 def hash_password(plain_password: str) -> str:
-    return pwd_context.hash(plain_password)
+    hashed = bcrypt.hashpw(plain_password.encode(), bcrypt.gensalt())
+    return hashed.decode()
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    return pwd_context.verify(plain_password, hashed_password)
+    return bcrypt.checkpw(plain_password.encode(), hashed_password.encode())
 ```
 
 **schemas.py additions:**
@@ -285,7 +285,7 @@ def login(credentials: LoginRequest, db: Session = Depends(get_db)):
 
 | Issue | What to say |
 |-------|-------------|
-| `ModuleNotFoundError: No module named 'passlib'` | "Run `pip install passlib[bcrypt]` — the square brackets install the bcrypt backend." |
+| `ModuleNotFoundError: No module named 'bcrypt'` | "Run `pip install bcrypt`." |
 | `AttributeError: 'User' object has no attribute 'password_hash'` | "Check your User model in models.py — the column must be named `password_hash`. If you named it differently, update either the model or the endpoint to match." |
 | Registration returns 500 with IntegrityError for duplicate email | "You are checking for duplicates correctly, but make sure the check runs BEFORE the db.add(). The duplicate check should be the first line in the function." |
 | Login always returns 401 for the correct password | "Print both the stored hash and the result of verify_password() to debug. Most likely the password was hashed differently on registration — check that hash_password() is being called at registration." |

@@ -12,7 +12,7 @@
 - Writing the `get_db()` dependency function
 - Injecting the session with `Depends(get_db)`
 - Reading all records and reading a single record from the database
-- Adding a Pydantic `response_model` to convert SQLAlchemy objects to JSON
+- Adding a Pydantic `response_model` to control exactly what a database object exposes
 
 ---
 
@@ -25,6 +25,8 @@
 5. Run `pip install sqlalchemy pymysql` — confirm no errors before starting
 
 > **Tell students:** "By the end of this demo, your FastAPI app will be reading real data from MySQL. The products you insert in the MySQL terminal will appear in the /docs response. We are connecting the two halves of this week."
+
+> **Instructor note:** two things were corrected in this version of the guide. First, `declarative_base` now imports from `sqlalchemy.orm` instead of `sqlalchemy.ext.declarative` — the old path still works but prints a deprecation warning on every run. Second, Part 6-7's narrative was corrected: on current FastAPI, skipping `response_model` does **not** crash with a serialization error the way older guides describe — it silently returns every column instead, which is a more important problem, not a smaller one. The steps and code are otherwise unchanged.
 
 ---
 
@@ -65,8 +67,7 @@ connection.close()
 Type it out — do not copy-paste:
 ```python
 from sqlalchemy import create_engine
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import declarative_base, sessionmaker
 
 DATABASE_URL = "mysql+pymysql://root:yourpassword@localhost:3306/naija_backend"
 
@@ -185,9 +186,28 @@ uvicorn main:app --reload
 
 **Open /docs. Test GET /products.**
 
-Students will see an error like: `Object of type Product is not JSON serializable`
+> "It works — status 200. FastAPI is actually smart enough to serialize a SQLAlchemy object into JSON on its own. But look closely at what came back."
 
-> "FastAPI does not know how to convert a SQLAlchemy object to JSON. We need to tell it what the response should look like using a Pydantic schema. Let's fix this."
+Point to the response body — every column is there, including `description` and `created_at`:
+```json
+[
+  {
+    "id": 1,
+    "name": "Indomie Noodles (Pack of 40)",
+    "description": null,
+    "price": 5500.0,
+    "category": "food",
+    "stock": 200,
+    "created_at": "2026-08-30T10:00:00"
+  }
+]
+```
+
+> "Nothing crashed — that's actually the problem. FastAPI returned every column on the Product model, whether we meant to expose it or not. Right now that's harmless — description and created_at aren't sensitive. But hold that thought."
+
+**Ask students:** "In a few topics we add a User model with a password_hash column. If we return a raw User object the exact same way we just did here — what happens?"
+
+> "It goes straight into the API response. No error, no warning — it just happens, silently, the same way description just did. We need a way to control exactly what leaves an endpoint, not just trust what the database happens to store."
 
 ---
 
@@ -209,7 +229,7 @@ class ProductOut(BaseModel):
         from_attributes = True
 ```
 
-> "Two things to notice. First, `from_attributes = True` — this tells Pydantic to read from SQLAlchemy object attributes, not just from dicts. Without this, it would still fail. Second, I did not include `description` or `created_at` — response models let you control exactly what you return. Sensitive fields you leave out stay out."
+> "Two things to notice. `from_attributes = True` tells Pydantic to read from SQLAlchemy object attributes, not just dicts. And I only listed the fields we actually want exposed — no description, no created_at. Whatever isn't in this class never makes it into the response, no matter what the database row contains."
 
 **Update main.py to use the schema:**
 ```python
@@ -224,7 +244,9 @@ def get_all_products(db: Session = Depends(get_db)):
 
 **Refresh /docs. Test GET /products again.**
 
-> "Now it returns clean JSON. And look at /docs — the response schema is documented automatically. FastAPI read our ProductOut class and generated the documentation."
+> "Same endpoint, same query — but now the response only has the five fields we defined. Nothing was removed from the database — we just told FastAPI exactly what's allowed to leave this endpoint. Hold onto this pattern. It's the exact thing that keeps password_hash out of every response later in this module."
+
+And look at /docs — the response schema is documented automatically. FastAPI read our ProductOut class and generated the documentation.
 
 ---
 
@@ -259,8 +281,7 @@ At the end of the demo, the project should have four files:
 **database.py:**
 ```python
 from sqlalchemy import create_engine
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import declarative_base, sessionmaker
 
 DATABASE_URL = "mysql+pymysql://root:yourpassword@localhost:3306/naija_backend"
 engine = create_engine(DATABASE_URL)
@@ -339,7 +360,7 @@ def get_product(product_id: int, db: Session = Depends(get_db)):
 |-------|-------------|
 | `Access denied for user 'root'` | "Check your password in the DATABASE_URL string. Re-run the connection test from Part 1." |
 | `Can't connect to MySQL server` | "MySQL is not running. On Windows: open Services and start MySQL80. On Mac: run `brew services start mysql`." |
-| `Object of type Product is not JSON serializable` | "You need `response_model=ProductOut` on the endpoint and `from_attributes = True` in the schema Config. This is the Part 7 fix." |
+| GET /products includes description and created_at | "That's expected before Part 7 — FastAPI serializes every column until you add response_model. This is exactly the behaviour this topic teaches you to control." |
 | `ModuleNotFoundError: No module named 'database'` | "Make sure you are running uvicorn from inside the naija-backend/ folder, not a parent folder." |
 | `Table 'products' already exists` error | "That's fine — SQLAlchemy's create_all() will not recreate existing tables. The error only appears if you run CREATE TABLE manually when it already exists." |
 | `/products` returns an empty list | "Check that your MySQL products table actually has rows. Run `SELECT * FROM products;` in the MySQL terminal." |
