@@ -1,0 +1,452 @@
+[
+    {
+        "title": "the attention mechanism",
+        "description": "Why attention was introduced",
+        "type": "multiple choice",
+        "question": "What limitation of older sequence models (RNNs, LSTMs) motivated the development of attention?",
+        "options": "They could not process text at all|They compressed a whole sequence into one fixed-size hidden state, losing information over long sentences|They required GPUs to run|They could only process one language at a time",
+        "answer": "They compressed a whole sequence into one fixed-size hidden state, losing information over long sentences",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "the attention mechanism",
+        "description": "Query/Key/Value lookup analogy",
+        "type": "multiple choice",
+        "question": "In the Query/Key/Value lookup analogy, what does the Query represent?",
+        "options": "What each word offers as a label|What am I looking for|The actual content a word carries|The final output of attention",
+        "answer": "What am I looking for",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "the attention mechanism",
+        "description": "The four steps of attention",
+        "type": "multiple choice",
+        "question": "What are the four steps of scaled dot-product attention, in order?",
+        "options": "Blend, Normalise, Scale, Score|Score, Scale, Normalise, Blend|Scale, Score, Blend, Normalise|Normalise, Score, Scale, Blend",
+        "answer": "Score, Scale, Normalise, Blend",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "the attention mechanism",
+        "description": "Why scores are scaled",
+        "type": "multiple choice",
+        "question": "Why are raw attention scores divided by the square root of the key dimension before softmax?",
+        "options": "To make the numbers negative|To keep scores in a stable range so softmax doesn't become overly confident|To speed up matrix multiplication|To convert scores into probabilities directly",
+        "answer": "To keep scores in a stable range so softmax doesn't become overly confident",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "multi-head attention & positional encoding",
+        "description": "Why one attention head isn't enough",
+        "type": "multiple choice",
+        "question": "Why does multi-head attention use several heads instead of one?",
+        "options": "A single head can only capture one kind of relationship at a time; multiple heads track several at once|One head is too slow to compute|One head cannot handle more than 3 words|Multiple heads are required by the softmax function",
+        "answer": "A single head can only capture one kind of relationship at a time; multiple heads track several at once",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "multi-head attention & positional encoding",
+        "description": "Multi-head attention pipeline order",
+        "type": "multiple choice",
+        "question": "What is the correct order of steps in multi-head attention?",
+        "options": "Concatenate, Split, Attend, Project|Split, Attend, Concatenate, Project|Attend, Split, Project, Concatenate|Project, Attend, Split, Concatenate",
+        "answer": "Split, Attend, Concatenate, Project",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "multi-head attention & positional encoding",
+        "description": "Why Transformers need positional encoding",
+        "type": "multiple choice",
+        "question": "Why do Transformers need positional encoding, unlike RNNs?",
+        "options": "Transformers process all words in parallel, so they have no built-in sense of word order|Positional encoding makes training faster|RNNs cannot process more than one word|Positional encoding replaces the need for attention",
+        "answer": "Transformers process all words in parallel, so they have no built-in sense of word order",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "encoder & decoder architecture",
+        "description": "Encoder layer structure",
+        "type": "multiple choice",
+        "question": "What does a single Transformer encoder layer consist of?",
+        "options": "Masked self-attention only|Multi-head self-attention and a feed-forward network, each wrapped in residual connections and layer normalisation|Cross-attention only|A single linear layer",
+        "answer": "Multi-head self-attention and a feed-forward network, each wrapped in residual connections and layer normalisation",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "encoder & decoder architecture",
+        "description": "Why decoder self-attention is masked",
+        "type": "multiple choice",
+        "question": "Why is the decoder's self-attention masked?",
+        "options": "To make training faster|So the decoder cannot 'peek' at future tokens it hasn't generated yet|To reduce the number of parameters|Because masking is required by the encoder",
+        "answer": "So the decoder cannot 'peek' at future tokens it hasn't generated yet",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "encoder & decoder architecture",
+        "description": "Cross-attention Q/K/V source",
+        "type": "multiple choice",
+        "question": "In decoder cross-attention, where do the Key and Value come from?",
+        "options": "The decoder's own previous outputs|The encoder's final output|A randomly initialised matrix|The original raw text input",
+        "answer": "The encoder's final output",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "implementing a simplified transformer block",
+        "description": "Contents of a Transformer block",
+        "type": "multiple choice",
+        "question": "What does a single Transformer block contain?",
+        "options": "Only multi-head attention|Multi-head attention plus a feed-forward network, each with residual connections and layer normalisation|Only a feed-forward network|Only positional encoding",
+        "answer": "Multi-head attention plus a feed-forward network, each with residual connections and layer normalisation",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "implementing a simplified transformer block",
+        "description": "Why residual connections help",
+        "type": "multiple choice",
+        "question": "What is a key benefit of residual connections in a Transformer block?",
+        "options": "They make the model impossible to train|They help preserve information and ease training by allowing gradients to flow more directly|They remove the need for attention|They eliminate the need for an embedding layer",
+        "answer": "They help preserve information and ease training by allowing gradients to flow more directly",
+        "difficulty": "advanced"
+    },
+    {
+        "title": "implementing a simplified transformer block",
+        "description": "What layer normalisation does",
+        "type": "multiple choice",
+        "question": "What does layer normalisation do to a token's values?",
+        "options": "Deletes half of them|Rescales them into a stable range, typically with mean 0 and standard deviation close to 1|Converts them into embeddings|Sorts them from largest to smallest",
+        "answer": "Rescales them into a stable range, typically with mean 0 and standard deviation close to 1",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "what are embeddings & how they work",
+        "description": "What an embedding is",
+        "type": "multiple choice",
+        "question": "What is an embedding?",
+        "options": "A compressed image file|A vector (list of numbers) that represents a word, sentence, or document and captures its meaning|A type of database index|A programming language used for AI",
+        "answer": "A vector (list of numbers) that represents a word, sentence, or document and captures its meaning",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "what are embeddings & how they work",
+        "description": "Meaning as distance",
+        "type": "multiple choice",
+        "question": "In embedding space, what does a short distance between two vectors generally indicate?",
+        "options": "The two pieces of text are unrelated|The two pieces of text have similar meaning|One piece of text is longer than the other|The embedding model made an error",
+        "answer": "The two pieces of text have similar meaning",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "what are embeddings & how they work",
+        "description": "Vector arithmetic example",
+        "type": "multiple choice",
+        "question": "What does the classic embedding example 'king - man + woman ≈ queen' demonstrate?",
+        "options": "Embeddings cannot represent gender|Vector direction can capture relationships, not just closeness|Embeddings must always be 2-dimensional|Word embeddings are always exactly accurate",
+        "answer": "Vector direction can capture relationships, not just closeness",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "implementing a basic word embedding model (word2vec)",
+        "description": "The distributional hypothesis",
+        "type": "multiple choice",
+        "question": "Word2Vec learns word meaning based on which core idea?",
+        "options": "Dictionary definitions of each word|Words that appear in similar contexts tend to have similar meaning (the distributional hypothesis)|Alphabetical ordering of words|The length of each word",
+        "answer": "Words that appear in similar contexts tend to have similar meaning (the distributional hypothesis)",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "implementing a basic word embedding model (word2vec)",
+        "description": "CBOW vs skip-gram",
+        "type": "multiple choice",
+        "question": "What is the difference between CBOW and skip-gram?",
+        "options": "CBOW predicts a word from its context; skip-gram predicts context words from a single word|CBOW and skip-gram are identical|Skip-gram only works on numbers|CBOW requires labelled data and skip-gram does not",
+        "answer": "CBOW predicts a word from its context; skip-gram predicts context words from a single word",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "implementing a basic word embedding model (word2vec)",
+        "description": "Out-of-vocabulary limitation",
+        "type": "True or False",
+        "question": "A trained Word2Vec model can produce a vector for any word, even one it never saw during training.",
+        "options": "True|False",
+        "answer": "False",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "vector similarity search",
+        "description": "Cosine similarity property",
+        "type": "multiple choice",
+        "question": "What does cosine similarity measure between two vectors?",
+        "options": "The angle between them, ignoring their length/magnitude|Only their length, ignoring direction|The number of dimensions they share|Whether they were created by the same model",
+        "answer": "The angle between them, ignoring their length/magnitude",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "vector similarity search",
+        "description": "Why cosine similarity is preferred for text",
+        "type": "multiple choice",
+        "question": "Why is cosine similarity typically preferred over Euclidean distance for comparing text embeddings?",
+        "options": "It is always faster to compute|Text of different lengths can produce vectors of different magnitude; cosine similarity ignores that and focuses on direction/meaning|Euclidean distance cannot be computed for vectors|Cosine similarity requires no vectors at all",
+        "answer": "Text of different lengths can produce vectors of different magnitude; cosine similarity ignores that and focuses on direction/meaning",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "vector similarity search",
+        "description": "Brute-force search definition",
+        "type": "multiple choice",
+        "question": "What does brute-force nearest-neighbour search do?",
+        "options": "Randomly selects a result|Computes similarity between the query and every single stored vector, then ranks and returns the top matches|Only compares the first 10 stored vectors|Skips comparing to vectors that start with the same letter",
+        "answer": "Computes similarity between the query and every single stored vector, then ranks and returns the top matches",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "introduction to vector databases (chromadb, faiss, pgvector, pinecone)",
+        "description": "What a vector database adds",
+        "type": "multiple choice",
+        "question": "What does a vector database provide that a brute-force in-memory search does not?",
+        "options": "A faster CPU|Indexing for approximate nearest-neighbour search, persistence to disk, and often metadata storage/filtering|The ability to store only text, never numbers|Automatic translation between languages",
+        "answer": "Indexing for approximate nearest-neighbour search, persistence to disk, and often metadata storage/filtering",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "introduction to vector databases (chromadb, faiss, pgvector, pinecone)",
+        "description": "ChromaDB's main strength",
+        "type": "multiple choice",
+        "question": "What is ChromaDB best known for?",
+        "options": "Being the fastest option at billion-vector scale|Being simple and quick to set up locally, popular for learning and prototyping|Requiring a cloud account to use at all|Being a full SQL relational database",
+        "answer": "Being simple and quick to set up locally, popular for learning and prototyping",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "introduction to vector databases (chromadb, faiss, pgvector, pinecone)",
+        "description": "Approximate nearest-neighbour trade-off",
+        "type": "multiple choice",
+        "question": "What is the key trade-off of approximate nearest-neighbour (ANN) search used by vector databases?",
+        "options": "It guarantees perfect accuracy but is very slow|It trades a small amount of accuracy for a large gain in search speed at scale|It only works for numerical data, not text|It requires manually reviewing every result",
+        "answer": "It trades a small amount of accuracy for a large gain in search speed at scale",
+        "difficulty": "advanced"
+    },
+    {
+        "title": "building a simple semantic search engine",
+        "description": "Semantic vs keyword search",
+        "type": "multiple choice",
+        "question": "What is the key difference between semantic search and keyword search?",
+        "options": "Semantic search matches meaning via embeddings; keyword search looks for exact or near-exact word matches|Keyword search is always more accurate|Semantic search requires no computer at all|There is no real difference between them",
+        "answer": "Semantic search matches meaning via embeddings; keyword search looks for exact or near-exact word matches",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "building a simple semantic search engine",
+        "description": "The end-to-end semantic search pipeline",
+        "type": "multiple choice",
+        "question": "What is the correct order of stages in a semantic search pipeline?",
+        "options": "Query, Vector Store, Documents, Embeddings, Results|Documents, Chunks, Embeddings, Vector Store, Query, Ranked Results|Results, Query, Documents, Embeddings|Embeddings, Documents, Query, Chunks",
+        "answer": "Documents, Chunks, Embeddings, Vector Store, Query, Ranked Results",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "building a simple semantic search engine",
+        "description": "Query and document embedding consistency",
+        "type": "multiple choice",
+        "question": "Why must a query be embedded using the exact same model used to embed the stored documents?",
+        "options": "It is not actually necessary, any model will work|Comparing vectors only makes sense if they were produced by the same model in the same 'space'|Different models always produce identical vectors|The embedding model is chosen automatically at query time",
+        "answer": "Comparing vectors only makes sense if they were produced by the same model in the same 'space'",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "what is rag & why it matters",
+        "description": "What RAG stands for",
+        "type": "multiple choice",
+        "question": "What does RAG stand for?",
+        "options": "Random Access Generation|Retrieval-Augmented Generation|Ranked Answer Grouping|Recursive Attention Gateway",
+        "answer": "Retrieval-Augmented Generation",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "what is rag & why it matters",
+        "description": "The two-step RAG pattern",
+        "type": "multiple choice",
+        "question": "What are the two steps of the RAG pattern?",
+        "options": "Train, then Deploy|Retrieve relevant chunks, then Generate an answer using them|Chunk, then Embed|Score, then Rank",
+        "answer": "Retrieve relevant chunks, then Generate an answer using them",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "what is rag & why it matters",
+        "description": "RAG vs fine-tuning",
+        "type": "multiple choice",
+        "question": "According to the RAG vs. fine-tuning comparison, which is generally faster to update when the underlying information changes?",
+        "options": "Fine-tuning, since retraining is instant|RAG, since swapping a document updates answers immediately with no retraining|They are always equally fast|Neither can be updated once built",
+        "answer": "RAG, since swapping a document updates answers immediately with no retraining",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "what is rag & why it matters",
+        "description": "Why not just paste everything into the prompt",
+        "type": "multiple choice",
+        "question": "Why doesn't RAG simply paste an entire knowledge base into every prompt instead of retrieving relevant chunks?",
+        "options": "It is technically impossible to paste more than one sentence into a prompt|Cost, context window limits, reduced accuracy from irrelevant text, and slower responses all get worse as more text is included|LLMs cannot read more than 10 words at once|Pasting more text always improves accuracy with no downside",
+        "answer": "Cost, context window limits, reduced accuracy from irrelevant text, and slower responses all get worse as more text is included",
+        "difficulty": "advanced"
+    },
+    {
+        "title": "document loading & chunking strategies",
+        "description": "What loading means",
+        "type": "multiple choice",
+        "question": "In a RAG pipeline, what does 'loading' a document mean?",
+        "options": "Reading a source file and extracting its raw text content for further processing|Deleting the original file|Compressing the document into a zip file|Translating the document into English",
+        "answer": "Reading a source file and extracting its raw text content for further processing",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "document loading & chunking strategies",
+        "description": "Fixed-size chunking risk",
+        "type": "multiple choice",
+        "question": "What is the main risk of naive fixed-size chunking (cutting text every N characters)?",
+        "options": "It is too slow to ever run|It can cut a sentence or a key fact in half, splitting it across two chunks|It always produces exactly one chunk|It requires an internet connection",
+        "answer": "It can cut a sentence or a key fact in half, splitting it across two chunks",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "document loading & chunking strategies",
+        "description": "How chunk overlap helps",
+        "type": "multiple choice",
+        "question": "How does adding overlap between chunks help reduce chunking damage?",
+        "options": "It deletes duplicate information|Content near a chunk boundary is repeated in the neighbouring chunk, reducing the chance a fact is stranded and incomplete|It makes every chunk exactly the same size with no exceptions|It removes the need for embeddings",
+        "answer": "Content near a chunk boundary is repeated in the neighbouring chunk, reducing the chance a fact is stranded and incomplete",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "building a custom retriever",
+        "description": "Why keyword matching fails for retrieval",
+        "type": "multiple choice",
+        "question": "Why can keyword matching fail to find a relevant chunk for a RAG question?",
+        "options": "Keyword matching always works perfectly|The relevant chunk may answer the question using completely different words than the question itself, sharing no exact overlap|Keyword matching cannot process any text at all|Chunks are never stored as text",
+        "answer": "The relevant chunk may answer the question using completely different words than the question itself, sharing no exact overlap",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "building a custom retriever",
+        "description": "When chunks get embedded",
+        "type": "multiple choice",
+        "question": "When are chunks typically embedded and stored in a RAG system?",
+        "options": "Every single time a question is asked|Once, when the knowledge base is first built — not on every incoming question|Only after the LLM generates an answer|Chunks are never embedded, only queries are",
+        "answer": "Once, when the knowledge base is first built — not on every incoming question",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "building a custom retriever",
+        "description": "Steps inside a retriever",
+        "type": "multiple choice",
+        "question": "What are the four steps a custom retriever performs, in order?",
+        "options": "Rank, Score, Embed, Compare|Embed the question, compare against stored chunk embeddings, score and rank all chunks, return the top-k|Return top-k, then embed the question|Compare chunks to each other, ignoring the question entirely",
+        "answer": "Embed the question, compare against stored chunk embeddings, score and rank all chunks, return the top-k",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "introduction to langchain as an orchestration framework",
+        "description": "What an orchestration framework provides",
+        "type": "multiple choice",
+        "question": "What does an orchestration framework like LangChain provide?",
+        "options": "A completely different programming language|Ready-made, tested building blocks for common AI pipeline steps, and standard ways to connect them|A guarantee that no code needs to be written at all|A replacement for all LLM providers",
+        "answer": "Ready-made, tested building blocks for common AI pipeline steps, and standard ways to connect them",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "introduction to langchain as an orchestration framework",
+        "description": "LangChain text splitters mapping",
+        "type": "multiple choice",
+        "question": "What do LangChain's text splitters map onto from earlier topics?",
+        "options": "The custom sentence-aware chunking functions built in the chunking topic|The embedding model used for retrieval|The final LLM call that generates an answer|The vector database's storage engine",
+        "answer": "The custom sentence-aware chunking functions built in the chunking topic",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "introduction to langchain as an orchestration framework",
+        "description": "LangChain retrievers and vector stores",
+        "type": "multiple choice",
+        "question": "What do LangChain's retrievers and vector stores replace from a from-scratch RAG build?",
+        "options": "The document loading step only|The entire hand-written retrieve() function — embedding, storing, comparing, and ranking, handled internally|Nothing; they are purely decorative|The final citation formatting step",
+        "answer": "The entire hand-written retrieve() function — embedding, storing, comparing, and ranking, handled internally",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "integrating the retriever with an llm",
+        "description": "The end-to-end RAG flow",
+        "type": "multiple choice",
+        "question": "What is the correct end-to-end flow once a retriever and an LLM call both exist?",
+        "options": "Generate an answer, then retrieve chunks to check it afterward|Retrieve top-k chunks for the question, insert them into a prompt with the question, then have the LLM generate an answer grounded in them|Skip retrieval and let the LLM guess|Ask the LLM to build its own retriever at runtime",
+        "answer": "Retrieve top-k chunks for the question, insert them into a prompt with the question, then have the LLM generate an answer grounded in them",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "integrating the retriever with an llm",
+        "description": "Purpose of a relevance threshold",
+        "type": "multiple choice",
+        "question": "What is the purpose of checking a similarity-score threshold before calling the LLM?",
+        "options": "To make the system run slower on purpose|To catch cases where retrieval found nothing genuinely relevant, avoiding a subtler form of hallucination from irrelevant context|To guarantee the LLM never makes a mistake|To automatically translate the question into another language",
+        "answer": "To catch cases where retrieval found nothing genuinely relevant, avoiding a subtler form of hallucination from irrelevant context",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "integrating the retriever with an llm",
+        "description": "Why a 'don't know' fallback increases trust",
+        "type": "multiple choice",
+        "question": "Why does a RAG system that sometimes says 'I don't have information about that' tend to be more trustworthy than one that always sounds confident?",
+        "options": "Confidence alone tells a user nothing about whether an answer is actually accurate|Users always prefer shorter answers regardless of content|A confident answer is always correct|Trustworthiness has nothing to do with accuracy",
+        "answer": "Confidence alone tells a user nothing about whether an answer is actually accurate",
+        "difficulty": "advanced"
+    },
+    {
+        "title": "prompt construction for rag",
+        "description": "The three-part RAG prompt structure",
+        "type": "multiple choice",
+        "question": "What is the standard three-part structure of a RAG prompt, in order?",
+        "options": "Question, Context, Instruction|Instruction, Context, Question|Context, Instruction, Question|Question, Instruction, Context",
+        "answer": "Instruction, Context, Question",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "prompt construction for rag",
+        "description": "Why good retrieval isn't enough on its own",
+        "type": "multiple choice",
+        "question": "Why can a RAG system still produce a wrong answer even when retrieval finds the correct chunk?",
+        "options": "Retrieval always guarantees a correct final answer|A poorly constructed prompt can cause the model to ignore the context, blend it with outside knowledge, or answer confidently despite insufficient information|The correct chunk is always ignored by the model automatically|This situation is impossible in a working RAG system",
+        "answer": "A poorly constructed prompt can cause the model to ignore the context, blend it with outside knowledge, or answer confidently despite insufficient information",
+        "difficulty": "intermediate"
+    },
+    {
+        "title": "prompt construction for rag",
+        "description": "Enabling citations",
+        "type": "multiple choice",
+        "question": "What must be true about retrieved chunks in a prompt for a model to reliably cite its source?",
+        "options": "The chunks must be numbered or clearly labelled so the model has something concrete to cite back to|The chunks must be translated first|Citations are impossible in a RAG system|The chunks must be exactly one sentence long",
+        "answer": "The chunks must be numbered or clearly labelled so the model has something concrete to cite back to",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "rag evaluation & use cases",
+        "description": "Two separately evaluable RAG stages",
+        "type": "multiple choice",
+        "question": "What are the two separate stages of a RAG system that should be evaluated independently?",
+        "options": "Chunking speed and embedding cost|Retrieval quality and generation quality (faithfulness)|Frontend design and backend design|Model size and training time",
+        "answer": "Retrieval quality and generation quality (faithfulness)",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "rag evaluation & use cases",
+        "description": "What faithfulness means",
+        "type": "multiple choice",
+        "question": "What does it mean for a generated RAG answer to be 'faithful' or 'grounded'?",
+        "options": "It sounds fluent and confident|Every claim in the answer is actually supported by the retrieved context, with nothing added from the model's own training data|It is written in formal English|It is shorter than 50 words",
+        "answer": "Every claim in the answer is actually supported by the retrieved context, with nothing added from the model's own training data",
+        "difficulty": "beginner"
+    },
+    {
+        "title": "rag evaluation & use cases",
+        "description": "Why evaluation must be ongoing",
+        "type": "multiple choice",
+        "question": "Why is RAG evaluation described as ongoing rather than a one-time check?",
+        "options": "Evaluation only needs to happen once, at the very start of a project|The system needs re-checking whenever documents, chunking, prompts, or the embedding/LLM model change, to catch regressions|Evaluation is not possible after a system is deployed|RAG systems never change once built",
+        "answer": "The system needs re-checking whenever documents, chunking, prompts, or the embedding/LLM model change, to catch regressions",
+        "difficulty": "advanced"
+    }
+]
