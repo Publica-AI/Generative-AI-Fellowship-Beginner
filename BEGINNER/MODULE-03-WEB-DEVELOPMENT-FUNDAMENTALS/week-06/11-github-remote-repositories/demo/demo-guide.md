@@ -148,7 +148,7 @@ Branch 'main' set up to track remote branch 'main' from 'origin'.
 ```markdown
 # Naija Portfolio
 
-My personal developer portfolio built during the Generative AI Fellowship.
+My personal developer portfolio built during the Foundational AI Fellowship.
 
 ## What's inside
 - Responsive HTML/CSS layout

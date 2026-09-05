@@ -880,4 +880,4 @@ The professional GitHub collaboration workflow: Fork/branch → feature branch �
 
 ---
 
-*Module 3 of 6 — Generative AI Fellowship Beginner*
+*Module 3 of 6 — Foundational AI*

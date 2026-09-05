@@ -97,4 +97,4 @@ At 20 documents, absolutely — brute force would work fine forever at this spec
 
 ---
 
-*Module 5, Week 10 Module Demo - Generative AI Fellowship Beginner*
+*Module 5, Week 10 Module Demo - Foundational AI*
