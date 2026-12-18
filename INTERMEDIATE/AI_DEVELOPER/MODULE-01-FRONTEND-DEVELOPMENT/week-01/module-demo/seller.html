@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OjaAI Seller Centre - Dashboard</title>
+    <!-- Tailwind v4 Play CDN. For offline use, save this address as tailwind.js
+         next to this file and change src to "tailwind.js" (see README). -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Apply the saved theme before the page draws (same "theme" key as the storefront) -->
+    <script>
+      if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
+
+    <style type="text/tailwindcss">
+      @custom-variant dark (&:where(.dark, .dark *));
+
+      @theme {
+        --color-oja-50: #ecfdf3;
+        --color-oja-100: #d1fae1;
+        --color-oja-400: #3ccf80;
+        --color-oja-500: #12a35a;
+        --color-oja-600: #0f8a4b;
+        --color-oja-700: #0c6e3c;
+        --color-oja-900: #073d22;
+      }
+
+      @layer components {
+        .btn-primary {
+          @apply bg-oja-600 text-white font-semibold rounded-lg px-4 py-2 hover:bg-oja-700;
+        }
+        .card {
+          @apply bg-white border border-gray-200 rounded-xl p-5 shadow-sm
+            dark:bg-gray-900 dark:border-gray-800;
+        }
+        .nav-link {
+          @apply block rounded-lg px-3 py-2 font-medium text-gray-600 hover:bg-gray-100
+            dark:text-gray-300 dark:hover:bg-gray-800;
+        }
+        .status {
+          @apply inline-block whitespace-nowrap rounded-full px-2 py-1 text-xs font-semibold;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+    <!--
+      Reference / checkpoint file, NOT a starter file to copy-paste from.
+      This is seller.html at the END of the Week 1 demo (OjaAI Seller Dashboard),
+      after following module-demo/demo-guide.md (Parts 1-7).
+      Open with Live Server or double-click. It uses every Week 1 topic:
+      layout and spacing, typography and colour, responsive design, component classes and dark mode.
+    -->
+
+    <!-- MOBILE TOP BAR: phones and tablets only (hidden from lg, 1024px) -->
+    <div class="lg:hidden flex items-center justify-between bg-white border-b border-gray-200 px-4 py-3 dark:bg-gray-900 dark:border-gray-800">
+      <a href="#" class="text-xl font-extrabold tracking-tight text-oja-600 dark:text-oja-400">OjaAI <span class="text-sm font-semibold text-gray-500 dark:text-gray-400">Seller</span></a>
+      <button id="menu-button" class="border border-gray-200 dark:border-gray-700 rounded-full px-4 py-2 font-semibold text-gray-700 dark:text-gray-200">
+        Menu
+      </button>
+    </div>
+
+    <div class="lg:flex">
+      <!-- SIDEBAR: a dropdown on phones (toggled by Menu), a fixed column from lg up -->
+      <aside id="sidebar" class="hidden lg:flex lg:flex-col lg:w-64 lg:h-screen lg:sticky lg:top-0 bg-white border-b lg:border-b-0 lg:border-r border-gray-200 p-4 dark:bg-gray-900 dark:border-gray-800">
+        <a href="#" class="hidden lg:block px-3 py-2 text-2xl font-extrabold tracking-tight text-oja-600 dark:text-oja-400">OjaAI</a>
+        <p class="hidden lg:block px-3 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Seller Centre</p>
+
+        <nav class="lg:mt-8">
+          <ul class="flex flex-col gap-1">
+            <li><a href="#" class="nav-link bg-oja-50 text-oja-700 dark:bg-oja-900 dark:text-oja-100">Overview</a></li>
+            <li><a href="#orders" class="nav-link">Orders</a></li>
+            <li><a href="#" class="nav-link">Products</a></li>
+            <li><a href="#" class="nav-link">Customers</a></li>
+            <li><a href="#" class="nav-link">Payouts</a></li>
+            <li><a href="#" class="nav-link">Settings</a></li>
+          </ul>
+        </nav>
+
+        <!-- Pushed to the bottom of the sidebar on large screens -->
+        <div class="mt-4 lg:mt-auto flex items-center gap-3 border-t border-gray-200 dark:border-gray-800 pt-4 px-3">
+          <div class="h-10 w-10 rounded-full bg-oja-600 text-white flex items-center justify-center font-bold">NF</div>
+          <div>
+            <p class="font-semibold">Nkechi Fabrics</p>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Balogun Market, Lagos</p>
+          </div>
+        </div>
+      </aside>
+
+      <main class="flex-1 px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+        <!-- PAGE HEADER -->
+        <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h1 class="text-2xl md:text-3xl font-bold tracking-tight">Welcome back, Nkechi</h1>
+            <p class="mt-1 text-gray-600 dark:text-gray-400">Here is how your shop is doing today.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="theme-button" aria-label="Toggle dark mode" class="border border-gray-200 dark:border-gray-700 rounded-full px-3 py-2">
+              🌙
+            </button>
+            <button class="btn-primary">+ Add Product</button>
+          </div>
+        </header>
+
+        <!-- STATS CARDS: 1 column on phones, 2 from sm, 4 from xl -->
+        <section class="mt-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 lg:gap-6">
+          <div class="card">
+            <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Today's sales</p>
+            <p class="mt-2 text-3xl font-bold tracking-tight">₦86,500</p>
+            <p class="mt-1 text-sm font-medium text-oja-600 dark:text-oja-400">+12% vs yesterday</p>
+          </div>
+          <div class="card">
+            <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Orders today</p>
+            <p class="mt-2 text-3xl font-bold tracking-tight">9</p>
+            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">3 more than yesterday</p>
+          </div>
+          <div class="card">
+            <p class="text-sm font-medium text-gray-500 dark:text-gray-400">To deliver</p>
+            <p class="mt-2 text-3xl font-bold tracking-tight">5</p>
+            <p class="mt-1 text-sm font-medium text-amber-600 dark:text-amber-400">2 due today</p>
+          </div>
+          <div class="card">
+            <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Store rating</p>
+            <p class="mt-2 text-3xl font-bold tracking-tight">4.8 <span class="text-base font-medium text-gray-500 dark:text-gray-400">/ 5</span></p>
+            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">From 214 reviews</p>
+          </div>
+        </section>
+
+        <!-- ORDERS + SIDE PANEL: stacked on phones, 2/3 + 1/3 from lg -->
+        <section class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- RECENT ORDERS TABLE -->
+          <div id="orders" class="card lg:col-span-2">
+            <div class="flex items-center justify-between">
+              <h2 class="text-lg font-bold">Recent orders</h2>
+              <a href="#" class="text-sm font-semibold text-oja-600 hover:text-oja-700 dark:text-oja-400">View all</a>
+            </div>
+
+            <!-- overflow-x-auto: if the table is still too wide, it scrolls inside the card, not the whole page -->
+            <div class="mt-4 overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                  <tr class="border-b border-gray-200 dark:border-gray-800">
+                    <th class="py-3 pr-4 font-semibold">Order</th>
+                    <th class="py-3 pr-4 font-semibold">Customer</th>
+                    <th class="hidden sm:table-cell py-3 pr-4 font-semibold">Item</th>
+                    <th class="py-3 pr-4 font-semibold text-right">Amount</th>
+                    <th class="py-3 font-semibold">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+                  <tr>
+                    <td class="py-3 pr-4 font-medium whitespace-nowrap">#OJ-1048</td>
+                    <td class="py-3 pr-4">
+                      <p class="font-medium">Adaeze Okafor</p>
+                      <p class="text-gray-500 dark:text-gray-400">Lekki</p>
+                    </td>
+                    <td class="hidden sm:table-cell py-3 pr-4">Ankara Fabric (6 yards) x2</td>
+                    <td class="py-3 pr-4 text-right font-semibold whitespace-nowrap">₦37,000</td>
+                    <td class="py-3"><span class="status bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300">Delivered</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-medium whitespace-nowrap">#OJ-1047</td>
+                    <td class="py-3 pr-4">
+                      <p class="font-medium">Tunde Bakare</p>
+                      <p class="text-gray-500 dark:text-gray-400">Ikeja</p>
+                    </td>
+                    <td class="hidden sm:table-cell py-3 pr-4">Lace Fabric (5 yards)</td>
+                    <td class="py-3 pr-4 text-right font-semibold whitespace-nowrap">₦42,000</td>
+                    <td class="py-3"><span class="status bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">Shipped</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-medium whitespace-nowrap">#OJ-1046</td>
+                    <td class="py-3 pr-4">
+                      <p class="font-medium">Halima Musa</p>
+                      <p class="text-gray-500 dark:text-gray-400">Surulere</p>
+                    </td>
+                    <td class="hidden sm:table-cell py-3 pr-4">Ankara Fabric (6 yards)</td>
+                    <td class="py-3 pr-4 text-right font-semibold whitespace-nowrap">₦18,500</td>
+                    <td class="py-3"><span class="status bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">Pending</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-medium whitespace-nowrap">#OJ-1045</td>
+                    <td class="py-3 pr-4">
+                      <p class="font-medium">Chinedu Eze</p>
+                      <p class="text-gray-500 dark:text-gray-400">Yaba</p>
+                    </td>
+                    <td class="hidden sm:table-cell py-3 pr-4">Aso Oke Set</td>
+                    <td class="py-3 pr-4 text-right font-semibold whitespace-nowrap">₦65,000</td>
+                    <td class="py-3"><span class="status bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300">Delivered</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-medium whitespace-nowrap">#OJ-1044</td>
+                    <td class="py-3 pr-4">
+                      <p class="font-medium">Funmi Adeyemi</p>
+                      <p class="text-gray-500 dark:text-gray-400">Ajah</p>
+                    </td>
+                    <td class="hidden sm:table-cell py-3 pr-4">Adire Fabric (4 yards)</td>
+                    <td class="py-3 pr-4 text-right font-semibold whitespace-nowrap">₦12,000</td>
+                    <td class="py-3"><span class="status bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300">Cancelled</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- SIDE PANEL -->
+          <div class="flex flex-col gap-6">
+            <!-- Monthly goal with progress bar, plus an OjaAI tip (the AI assistant arrives in Week 6) -->
+            <div class="rounded-xl bg-linear-to-br from-oja-500 to-oja-900 p-5 text-white shadow-md">
+              <p class="text-sm font-semibold uppercase tracking-wide text-oja-100">December goal</p>
+              <p class="mt-2 text-2xl font-bold">₦1,200,000 <span class="text-base font-medium text-oja-100">of ₦1,800,000</span></p>
+              <div class="mt-4 h-2 rounded-full bg-white/20">
+                <div class="h-2 w-2/3 rounded-full bg-white"></div>
+              </div>
+              <p class="mt-2 text-sm text-oja-100">67% reached, 20 days left</p>
+              <p class="mt-4 bg-white/15 rounded-lg p-3 text-sm">
+                <span class="font-semibold">OjaAI tip:</span> Aso Oke sells fastest on Fridays before weekend owambe parties. Restock before Friday.
+              </p>
+            </div>
+
+            <!-- Low stock list -->
+            <div class="card">
+              <h2 class="text-lg font-bold">Low stock</h2>
+              <ul class="mt-4 flex flex-col gap-3">
+                <li class="flex items-center justify-between gap-4">
+                  <span>Aso Oke Set</span>
+                  <span class="status bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300">2 left</span>
+                </li>
+                <li class="flex items-center justify-between gap-4">
+                  <span>Adire Fabric (4 yards)</span>
+                  <span class="status bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">3 left</span>
+                </li>
+                <li class="flex items-center justify-between gap-4">
+                  <span>Lace Fabric (5 yards)</span>
+                  <span class="status bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">4 left</span>
+                </li>
+              </ul>
+              <button class="btn-primary mt-5 w-full">Restock products</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      // Sidebar toggle on phones (same pattern as the storefront menu, Topic 4)
+      const menuButton = document.querySelector("#menu-button");
+      const sidebar = document.querySelector("#sidebar");
+      menuButton.addEventListener("click", () => {
+        sidebar.classList.toggle("hidden");
+      });
+
+      // Dark mode toggle (Topic 5)
+      const themeButton = document.querySelector("#theme-button");
+      const html = document.documentElement;
+
+      if (html.classList.contains("dark")) {
+        themeButton.textContent = "☀️";
+      }
+
+      themeButton.addEventListener("click", () => {
+        html.classList.toggle("dark");
+        if (html.classList.contains("dark")) {
+          localStorage.setItem("theme", "dark");
+          themeButton.textContent = "☀️";
+        } else {
+          localStorage.setItem("theme", "light");
+          themeButton.textContent = "🌙";
+        }
+      });
+    </script>
+  </body>
+</html>

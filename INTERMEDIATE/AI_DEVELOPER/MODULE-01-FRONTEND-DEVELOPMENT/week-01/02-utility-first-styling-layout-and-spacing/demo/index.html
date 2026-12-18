@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OjaAI - Shop Smarter in Lagos</title>
+    <!-- Tailwind v4 Play CDN. For offline use, save this address as tailwind.js
+         next to this file and change src to "tailwind.js" (see README). -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <!--
+      Reference / checkpoint file, NOT a starter file to copy-paste from.
+      This is index.html at the END of Week 1, Topic 2 (Layout & Spacing),
+      after following demo-guide.md (Parts 1-7). Topic 3 starts from this file.
+      Colours, fonts and rounded corners are deliberately plain: Topic 3 adds them.
+      The grid is a fixed 3 columns on every screen: Topic 4 makes it responsive.
+    -->
+
+
+    <!-- NAVBAR: flex row, logo left, links middle, cart right -->
+    <header class="border-b border-gray-300">
+      <nav class="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
+        <a href="#" class="text-2xl font-bold text-green-700">OjaAI</a>
+        <ul class="flex gap-6">
+          <li><a href="#products">Products</a></li>
+          <li><a href="#">Categories</a></li>
+          <li><a href="#">Ask OjaAI</a></li>
+        </ul>
+        <button class="border border-gray-300 px-4 py-2">Cart (0)</button>
+      </nav>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6">
+      <!-- HERO: two equal columns with flex-1 -->
+      <section class="flex items-center gap-12 py-16">
+        <div class="flex-1">
+          <h1 class="text-4xl font-bold">Shop smarter, from Balogun Market to your doorstep.</h1>
+          <p class="mt-4 text-lg text-gray-600">
+            Browse thousands of products from trusted Lagos sellers, and ask our AI assistant
+            anything before you buy.
+          </p>
+          <button class="mt-6 bg-green-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-green-700">
+            Start Shopping
+          </button>
+        </div>
+        <div class="flex-1 h-72 bg-gray-200 flex items-center justify-center">Hero image</div>
+      </section>
+
+      <!-- PRODUCT GRID: 3 columns, a full-width promo banner, six product cards -->
+      <section id="products" class="py-12">
+        <h2 class="text-2xl font-bold mb-6">Popular in Lagos this week</h2>
+
+        <div class="grid grid-cols-3 gap-6">
+          <div class="col-span-3 bg-gray-100 p-4 text-center">
+            Free delivery within Lagos on orders above ₦20,000
+          </div>
+
+          <article class="flex flex-col gap-2 border border-gray-300 p-4">
+            <div class="h-40 bg-gray-200"></div>
+            <h3 class="font-semibold">Ankara Fabric (6 yards)</h3>
+            <p>₦18,500</p>
+            <button class="mt-auto border border-gray-300 px-4 py-2">Add to Cart</button>
+          </article>
+
+          <article class="flex flex-col gap-2 border border-gray-300 p-4">
+            <div class="h-40 bg-gray-200"></div>
+            <h3 class="font-semibold">Tecno Smartphone, 128GB, Dual SIM with Fast Charging</h3>
+            <p>₦145,000</p>
+            <button class="mt-auto border border-gray-300 px-4 py-2">Add to Cart</button>
+          </article>
+
+          <article class="flex flex-col gap-2 border border-gray-300 p-4">
+            <div class="h-40 bg-gray-200"></div>
+            <h3 class="font-semibold">Shea Butter (500g)</h3>
+            <p>₦3,500</p>
+            <button class="mt-auto border border-gray-300 px-4 py-2">Add to Cart</button>
+          </article>
+
+          <article class="flex flex-col gap-2 border border-gray-300 p-4">
+            <div class="h-40 bg-gray-200"></div>
+            <h3 class="font-semibold">Ijebu Garri (5kg)</h3>
+            <p>₦6,000</p>
+            <button class="mt-auto border border-gray-300 px-4 py-2">Add to Cart</button>
+          </article>
+
+          <article class="flex flex-col gap-2 border border-gray-300 p-4">
+            <div class="h-40 bg-gray-200"></div>
+            <h3 class="font-semibold">Power Bank 20000mAh</h3>
+            <p>₦15,000</p>
+            <button class="mt-auto border border-gray-300 px-4 py-2">Add to Cart</button>
+          </article>
+
+          <article class="flex flex-col gap-2 border border-gray-300 p-4">
+            <div class="h-40 bg-gray-200"></div>
+            <h3 class="font-semibold">Indomie Noodles (Carton of 40)</h3>
+            <p>₦9,800</p>
+            <button class="mt-auto border border-gray-300 px-4 py-2">Add to Cart</button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-gray-300 py-8 text-center">
+      © 2026 OjaAI, Lagos
+    </footer>
+
+  </body>
+</html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OjaAI - Shop Smarter in Lagos</title>
+    <!-- Tailwind v4 Play CDN. For offline use, save this address as tailwind.js
+         next to this file and change src to "tailwind.js" (see README). -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Apply the saved theme before the page draws, so dark mode users never see a white flash -->
+    <script>
+      if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
+
+    <style type="text/tailwindcss">
+      /* dark: classes apply when <html> has the class "dark" (instead of following the phone or laptop setting) */
+      @custom-variant dark (&:where(.dark, .dark *));
+
+      /* OjaAI brand colours. Each line creates a full set of classes:
+         --color-oja-600 gives bg-oja-600, text-oja-600, border-oja-600, from-oja-600... */
+      @theme {
+        --color-oja-50: #ecfdf3;
+        --color-oja-100: #d1fae1;
+        --color-oja-400: #3ccf80;
+        --color-oja-500: #12a35a;
+        --color-oja-600: #0f8a4b;
+        --color-oja-700: #0c6e3c;
+        --color-oja-900: #073d22;
+      }
+
+      /* Reusable OjaAI patterns. Utility classes on the element still win,
+         so "btn-primary px-6 py-3" gives a bigger button. */
+      @layer components {
+        .btn-primary {
+          @apply bg-oja-600 text-white font-semibold rounded-lg px-4 py-2 hover:bg-oja-700;
+        }
+        .card {
+          @apply flex flex-col gap-2 bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-lg
+            dark:bg-gray-900 dark:border-gray-800;
+        }
+        .badge {
+          @apply self-start bg-oja-100 text-oja-700 text-xs font-semibold uppercase tracking-wide rounded-full px-2 py-1
+            dark:bg-oja-900 dark:text-oja-100;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+    <!--
+      Reference / checkpoint file, NOT a starter file to copy-paste from.
+      This is index.html at the END of Week 1, Topic 5 (Tailwind Components & Dark Mode),
+      after following demo-guide.md (Parts 1-7). This is the finished Week 1 storefront;
+      Week 2, Topic 1 rebuilds it as a React + Vite project.
+      Dark mode: every dark: class applies while <html class="dark">. The moon button toggles it.
+    -->
+
+    <!-- NAVBAR -->
+    <header class="bg-white border-b border-gray-200 dark:bg-gray-900 dark:border-gray-800">
+      <nav class="max-w-6xl mx-auto flex items-center justify-between px-4 sm:px-6 py-4">
+        <a href="#" class="text-2xl font-extrabold tracking-tight text-oja-600 dark:text-oja-400">OjaAI</a>
+        <!-- Desktop links: hidden on phones, a row from md (768px) up -->
+        <ul class="hidden md:flex gap-6 font-medium text-gray-600 dark:text-gray-300">
+          <li><a href="#products" class="hover:text-oja-600">Products</a></li>
+          <li><a href="#" class="hover:text-oja-600">Categories</a></li>
+          <li><a href="#" class="hover:text-oja-600">Ask OjaAI</a></li>
+        </ul>
+        <div class="flex items-center gap-2">
+          <!-- Dark mode toggle -->
+          <button id="theme-button" aria-label="Toggle dark mode" class="border border-gray-200 dark:border-gray-700 rounded-full px-3 py-2">
+            🌙
+          </button>
+          <button class="btn-primary rounded-full">Cart (0)</button>
+          <!-- Menu button: phones only -->
+          <button id="menu-button" class="md:hidden border border-gray-200 dark:border-gray-700 rounded-full px-4 py-2 font-semibold text-gray-700 dark:text-gray-200">
+            Menu
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile menu: starts hidden, toggled by the Menu button, never shown from md up -->
+      <ul id="mobile-menu" class="hidden md:hidden border-t border-gray-200 dark:border-gray-800 px-4 py-2 font-medium text-gray-700 dark:text-gray-200">
+        <li><a href="#products" class="block py-2 hover:text-oja-600">Products</a></li>
+        <li><a href="#" class="block py-2 hover:text-oja-600">Categories</a></li>
+        <li><a href="#" class="block py-2 hover:text-oja-600">Ask OjaAI</a></li>
+      </ul>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6">
+      <!-- HERO -->
+      <!-- Stacked on phones, side by side from md up -->
+      <section class="flex flex-col md:flex-row md:items-center gap-8 md:gap-12 py-10 md:py-16">
+        <div class="md:flex-1">
+          <p class="text-sm font-semibold uppercase tracking-wide text-oja-600 dark:text-oja-400">
+            Lagos' AI-powered marketplace
+          </p>
+          <h1 class="mt-3 text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
+            Shop smarter, from <span class="text-oja-600 dark:text-oja-400">Balogun Market</span> to your doorstep.
+          </h1>
+          <p class="mt-4 text-lg leading-relaxed text-gray-600 dark:text-gray-400">
+            Browse thousands of products from trusted Lagos sellers, and ask our AI assistant
+            anything before you buy.
+          </p>
+          <button class="btn-primary mt-8 px-6 py-3 shadow-md">Start Shopping</button>
+        </div>
+
+        <!-- Gradient card previewing the AI assistant (Week 6) -->
+        <div class="md:flex-1 md:h-72 rounded-2xl bg-linear-to-br from-oja-500 to-oja-900 p-8 text-white shadow-xl flex flex-col justify-center gap-4">
+          <p class="text-sm font-semibold uppercase tracking-wide text-oja-100">Ask OjaAI</p>
+          <p class="bg-white/15 rounded-xl p-4">"Which power bank lasts longest during a power outage?"</p>
+          <p class="bg-white text-gray-800 rounded-xl p-4">The 20000mAh power bank charges a phone about 4 times. ₦15,000, delivered in Lagos tomorrow.</p>
+        </div>
+      </section>
+
+      <!-- PRODUCT GRID -->
+      <section id="products" class="py-12">
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">Popular in Lagos this week</h2>
+
+        <!-- 1 column on phones, 2 from sm (640px), 3 from lg (1024px) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          <div class="col-span-full bg-amber-100 text-amber-900 border border-amber-300 rounded-lg p-4 text-center font-medium dark:bg-amber-950 dark:text-amber-200 dark:border-amber-800">
+            Free delivery within Lagos on orders above ₦20,000
+          </div>
+
+          <article class="card">
+            <div class="h-40 bg-oja-50 dark:bg-gray-800 rounded-lg"></div>
+            <span class="badge">Fashion</span>
+            <h3 class="font-semibold line-clamp-2">Ankara Fabric (6 yards)</h3>
+            <p class="text-lg font-bold text-oja-700 dark:text-oja-400">₦18,500</p>
+            <button class="btn-primary mt-auto">Add to Cart</button>
+          </article>
+
+          <article class="card">
+            <div class="h-40 bg-oja-50 dark:bg-gray-800 rounded-lg"></div>
+            <span class="badge">Phones</span>
+            <h3 class="font-semibold line-clamp-2">Tecno Smartphone, 128GB, Dual SIM with Fast Charging</h3>
+            <p class="text-lg font-bold text-oja-700 dark:text-oja-400">₦145,000</p>
+            <button class="btn-primary mt-auto">Add to Cart</button>
+          </article>
+
+          <article class="card">
+            <div class="h-40 bg-oja-50 dark:bg-gray-800 rounded-lg"></div>
+            <span class="badge">Beauty</span>
+            <h3 class="font-semibold line-clamp-2">Shea Butter (500g)</h3>
+            <p class="text-lg font-bold text-oja-700 dark:text-oja-400">₦3,500</p>
+            <button class="btn-primary mt-auto">Add to Cart</button>
+          </article>
+
+          <article class="card">
+            <div class="h-40 bg-oja-50 dark:bg-gray-800 rounded-lg"></div>
+            <span class="badge">Groceries</span>
+            <h3 class="font-semibold line-clamp-2">Ijebu Garri (5kg)</h3>
+            <p class="text-lg font-bold text-oja-700 dark:text-oja-400">₦6,000</p>
+            <button class="btn-primary mt-auto">Add to Cart</button>
+          </article>
+
+          <article class="card">
+            <div class="h-40 bg-oja-50 dark:bg-gray-800 rounded-lg"></div>
+            <span class="badge">Electronics</span>
+            <h3 class="font-semibold line-clamp-2">Power Bank 20000mAh</h3>
+            <p class="text-lg font-bold text-oja-700 dark:text-oja-400">₦15,000</p>
+            <button class="btn-primary mt-auto">Add to Cart</button>
+          </article>
+
+          <article class="card">
+            <div class="h-40 bg-oja-50 dark:bg-gray-800 rounded-lg"></div>
+            <span class="badge">Groceries</span>
+            <h3 class="font-semibold line-clamp-2">Indomie Noodles (Carton of 40)</h3>
+            <p class="text-lg font-bold text-oja-700 dark:text-oja-400">₦9,800</p>
+            <button class="btn-primary mt-auto">Add to Cart</button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mt-12 bg-gray-900 text-gray-400 dark:bg-black py-8 text-center text-sm">
+      © 2026 OjaAI, Lagos
+    </footer>
+
+    <script>
+      // Mobile menu toggle (Topic 4)
+      const menuButton = document.querySelector("#menu-button");
+      const mobileMenu = document.querySelector("#mobile-menu");
+      menuButton.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      // Dark mode toggle: switch the "dark" class on <html> and remember the choice
+      const themeButton = document.querySelector("#theme-button");
+      const html = document.documentElement;
+
+      if (html.classList.contains("dark")) {
+        themeButton.textContent = "☀️";
+      }
+
+      themeButton.addEventListener("click", () => {
+        html.classList.toggle("dark");
+        if (html.classList.contains("dark")) {
+          localStorage.setItem("theme", "dark");
+          themeButton.textContent = "☀️";
+        } else {
+          localStorage.setItem("theme", "light");
+          themeButton.textContent = "🌙";
+        }
+      });
+    </script>
+  </body>
+</html>
